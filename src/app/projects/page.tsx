@@ -149,14 +149,11 @@ const projects: Project[] = [
   },
 ];
 
+// Filter tabs are built from the categories your projects actually use,
+// so a tab never appears empty. Add a project in a new category and its tab shows up automatically.
 const categories: ('All' | Category)[] = [
   'All',
-  'Surveying',
-  'Survey & GIS',
-  'Structural',
-  'Land Advisory',
-  'Surveying and Structural Engineering',
-  'Surveying and Layout Design',
+  ...Array.from(new Set(projects.map((p) => p.category))),
 ];
 
 export default function ProjectsPage() {
@@ -168,7 +165,8 @@ export default function ProjectsPage() {
       : projects.filter((p) => p.category === activeCategory);
 
   return (
-    <main className="min-h-screen bg-[#F5F2EA] text-[#2B2B28] overflow-hidden">
+    // overflow-x-clip (not overflow-hidden) so position: sticky keeps working inside <main>
+    <main className="min-h-screen bg-[#F5F2EA] text-[#2B2B28] overflow-x-clip">
       {/* Hero */}
       <section className="bg-[#1B2A38] px-6 py-24 text-[#F5F2EA] sm:py-32 border-b border-[#B08D57]/30">
         <motion.div
@@ -190,8 +188,8 @@ export default function ProjectsPage() {
         </motion.div>
       </section>
 
-      {/* Filter bar */}
-      <section className="sticky top-0 z-10 border-b border-[#1B2A38]/10 bg-[#F5F2EA]/95 backdrop-blur-md">
+      {/* Filter bar — sticks just below the navbar (navbar is ~61px tall, z-50) */}
+      <section className="sticky top-[61px] z-40 border-b border-[#1B2A38]/10 bg-[#F5F2EA]/95 backdrop-blur-md">
         <div className="mx-auto max-w-6xl px-6 py-6">
           <div className="flex flex-wrap gap-2">
             {categories.map((cat) => (
@@ -230,7 +228,7 @@ export default function ProjectsPage() {
                     {project.images.map((src, i) => (
                       <div
                         key={src}
-                        className={`relative overflow-hidden rounded-sm border border-[#1B2A38]/10 bg-white shadow-sm transition-all duration-300 group-hover:border-[#B08D57]/40 ${
+                        className={`relative overflow-hidden rounded-sm border border-[#1B2A38]/10 bg-white shadow-sm transition-all duration-300 group-hover:border-[#B08D57]/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#B08D57]/20 ${
                           project.images.length === 1 ? 'sm:col-span-2 aspect-[4/3]' : 'aspect-square'
                         } ${
                           project.images.length % 2 === 1 && i === 0 ? 'sm:col-span-2 aspect-[16/9]' : ''
@@ -287,7 +285,7 @@ export default function ProjectsPage() {
                     </div>
 
                     {/* Outcome Box */}
-                    <div className="rounded-sm border-l-4 border-l-[#3D5C46] bg-[#FAFAF7] p-4 border-y border-r border-y-[#1B2A38]/10 border-r-[#1B2A38]/10 transition-all duration-300 hover:border-l-[#B08D57] hover:shadow-sm">
+                    <div className="rounded-sm border-l-4 border-l-[#3D5C46] bg-[#FAFAF7] p-4 border-y border-r border-y-[#1B2A38]/10 border-r-[#1B2A38]/10 transition-all duration-300 hover:border-l-[#B08D57] hover:shadow-lg hover:shadow-[#B08D57]/15">
                       <p className="font-mono text-[10px] uppercase tracking-wider text-[#1B2A38]/50 mb-1">
                         Outcome
                       </p>

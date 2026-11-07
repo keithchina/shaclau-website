@@ -114,7 +114,7 @@ export default function OrgChart() {
                   />
 
                   {/* Department Card */}
-                  <div className="flex flex-col justify-between h-full rounded-sm border-t-4 border-t-[#3D5C46] bg-[#FAFAF7] p-6 shadow-sm border-x border-b border-x-[#1B2A38]/10 border-b-[#1B2A38]/10 hover:shadow-md transition-shadow">
+                  <div className="flex flex-col justify-between h-full rounded-sm border-t-4 border-t-[#3D5C46] bg-[#FAFAF7] p-6 shadow-sm border-x border-b border-x-[#1B2A38]/10 border-b-[#1B2A38]/10 transition-all duration-300 hover:border-t-[#B08D57] hover:shadow-xl hover:shadow-[#B08D57]/20">
                     <div>
                       {/* Department Title */}
                       <p className="font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-[#1B2A38] leading-tight">
