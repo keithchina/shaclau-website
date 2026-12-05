@@ -32,7 +32,7 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="rounded-sm border border-[#1B2A38]/10 bg-white p-8 shadow-sm">
+    <div>
       <form onSubmit={handleSubmit} className="space-y-5">
         <input
           type="hidden"
@@ -43,7 +43,7 @@ export default function ContactForm() {
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-[#1B2A38]">
+            <label htmlFor="name" className="block text-sm font-semibold text-ink">
               Name
             </label>
             <input
@@ -52,26 +52,26 @@ export default function ContactForm() {
               name="name"
               required
               placeholder="Jane Wanjiru"
-              className="mt-1.5 w-full rounded-sm border border-[#1B2A38]/15 bg-[#FAFAF7] px-4 py-2.5 text-sm text-[#2B2B28] outline-none transition-colors placeholder:text-[#2B2B28]/35 focus:border-[#B08D57] focus:bg-white"
+              className="mt-1.5 w-full rounded-md border border-line bg-white px-4 py-3 text-ink outline-none transition-colors placeholder:text-slate/50 focus:border-blue focus:ring-2 focus:ring-blue/20"
             />
           </div>
 
           <div>
-            <label htmlFor="phone" className="block text-sm font-medium text-[#1B2A38]">
-              Phone <span className="text-[#2B2B28]/40">(optional)</span>
+            <label htmlFor="phone" className="block text-sm font-semibold text-ink">
+              Phone <span className="font-normal text-slate">(optional)</span>
             </label>
             <input
               type="tel"
               id="phone"
               name="phone"
               placeholder="+254 7XX XXX XXX"
-              className="mt-1.5 w-full rounded-sm border border-[#1B2A38]/15 bg-[#FAFAF7] px-4 py-2.5 text-sm text-[#2B2B28] outline-none transition-colors placeholder:text-[#2B2B28]/35 focus:border-[#B08D57] focus:bg-white"
+              className="mt-1.5 w-full rounded-md border border-line bg-white px-4 py-3 text-ink outline-none transition-colors placeholder:text-slate/50 focus:border-blue focus:ring-2 focus:ring-blue/20"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-[#1B2A38]">
+          <label htmlFor="email" className="block text-sm font-semibold text-ink">
             Email
           </label>
           <input
@@ -80,28 +80,68 @@ export default function ContactForm() {
             name="email"
             required
             placeholder="you@example.com"
-            className="mt-1.5 w-full rounded-sm border border-[#1B2A38]/15 bg-[#FAFAF7] px-4 py-2.5 text-sm text-[#2B2B28] outline-none transition-colors placeholder:text-[#2B2B28]/35 focus:border-[#B08D57] focus:bg-white"
+            className="mt-1.5 w-full rounded-md border border-line bg-white px-4 py-3 text-ink outline-none transition-colors placeholder:text-slate/50 focus:border-blue focus:ring-2 focus:ring-blue/20"
           />
         </div>
 
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="service" className="block text-sm font-semibold text-ink">
+              Service needed
+            </label>
+            <select
+              id="service"
+              name="service"
+              required
+              defaultValue=""
+              className="mt-1.5 w-full rounded-md border border-line bg-white px-4 py-3 text-ink outline-none transition-colors placeholder:text-slate/50 focus:border-blue focus:ring-2 focus:ring-blue/20"
+            >
+              <option value="" disabled>
+                Choose a service
+              </option>
+              <option>Land or topographical survey</option>
+              <option>Subdivision or title processing</option>
+              <option>Setting out</option>
+              <option>GIS mapping and analysis</option>
+              <option>Structural design or audit</option>
+              <option>Physical planning or change of use</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="location" className="block text-sm font-semibold text-ink">
+              Site location
+            </label>
+            <input
+              type="text"
+              id="location"
+              name="location"
+              required
+              placeholder="e.g. Kiminini, Trans-Nzoia"
+              className="mt-1.5 w-full rounded-md border border-line bg-white px-4 py-3 text-ink outline-none transition-colors placeholder:text-slate/50 focus:border-blue focus:ring-2 focus:ring-blue/20"
+            />
+          </div>
+        </div>
+
         <div>
-          <label htmlFor="message" className="block text-sm font-medium text-[#1B2A38]">
-            What do you need help with?
+          <label htmlFor="message" className="block text-sm font-semibold text-ink">
+            Project details
           </label>
           <textarea
             id="message"
             name="message"
             required
             rows={5}
-            placeholder="Tell us about your project — location, size, and timeline if you have them."
-            className="mt-1.5 w-full rounded-sm border border-[#1B2A38]/15 bg-[#FAFAF7] px-4 py-2.5 text-sm text-[#2B2B28] outline-none transition-colors placeholder:text-[#2B2B28]/35 focus:border-[#B08D57] focus:bg-white"
+            placeholder="Plot size, LR number if you have it, and when you need the work done."
+            className="mt-1.5 w-full rounded-md border border-line bg-white px-4 py-3 text-ink outline-none transition-colors placeholder:text-slate/50 focus:border-blue focus:ring-2 focus:ring-blue/20"
           />
         </div>
 
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="flex w-full items-center justify-center gap-2 rounded-sm bg-[#B08D57] px-6 py-3 font-medium text-[#1B2A38] transition-colors hover:bg-[#c49f68] disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-md bg-beacon px-6 py-3.5 font-semibold text-ink transition-colors hover:bg-beacon-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === 'submitting' ? (
             <>
@@ -109,27 +149,27 @@ export default function ContactForm() {
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
               </svg>
-              Sending...
+              Sending…
             </>
           ) : (
-            'Send Message'
+            'Send message'
           )}
         </button>
 
         {status === 'success' && (
-          <div className="flex items-start gap-2 rounded-sm border-l-4 border-l-[#3D5C46] bg-[#3D5C46]/5 p-4 text-sm text-[#3D5C46]">
+          <div role="status" className="flex items-start gap-2 rounded-md border-l-4 border-green-700 bg-green-50 p-4 text-sm text-green-800">
             <svg className="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor">
               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
             </svg>
-            Thanks — your message has been sent. We&apos;ll get back to you soon.
+            Message sent. We&apos;ll reply within one business day.
           </div>
         )}
         {status === 'error' && (
-          <div className="flex items-start gap-2 rounded-sm border-l-4 border-l-red-700 bg-red-50 p-4 text-sm text-red-700">
+          <div role="alert" className="flex items-start gap-2 rounded-md border-l-4 border-red-700 bg-red-50 p-4 text-sm text-red-800">
             <svg className="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor">
               <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
             </svg>
-            Something went wrong. Please try again, or email us directly.
+            Your message wasn&apos;t sent. Check your connection and try again, or email shaclaultd@gmail.com.
           </div>
         )}
       </form>

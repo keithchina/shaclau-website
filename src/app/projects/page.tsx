@@ -2,8 +2,10 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
+import PageHeader from '@/components/PageHeader';
+import QuoteCTA from '@/components/QuoteCTA';
+import PhotoViewer from '@/components/PhotoViewer';
 
 type Category =
   | 'Surveying'
@@ -128,14 +130,14 @@ const projects: Project[] = [
     ],
   },
   {
-    id: 'leveling-amagoro',
+    id: 'leveling-milele',
     title: 'Leveling',
-    location: 'Amagoro School, Trans-Nzoia',
+    location: 'Milele International School, Trans-Nzoia',
     category: 'Survey & GIS',
     client: 'Private Client',
     timeframe: '',
     challenge:
-      'Amagoro School needed ground levels checked and analyzed across the site — particularly around new trenching and earthworks — before construction could proceed safely.',
+      'Milele International School needed ground levels checked and analyzed across the site — particularly around new trenching and earthworks — before construction could proceed safely.',
     approach:
       'Our team carried out a detailed leveling survey using RTK GNSS, verifying ground levels during active excavation and grading, and checking compaction as the site was rolled and prepared for construction.',
     outcome:
@@ -158,6 +160,9 @@ const categories: ('All' | Category)[] = [
 
 export default function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState<'All' | Category>('All');
+  // Which photo is open in the full-screen viewer (null = closed)
+  const [viewer, setViewer] = useState<{ projectId: string; index: number } | null>(null);
+  const viewerProject = viewer ? projects.find((p) => p.id === viewer.projectId) : undefined;
 
   const filtered =
     activeCategory === 'All'
@@ -166,171 +171,149 @@ export default function ProjectsPage() {
 
   return (
     // overflow-x-clip (not overflow-hidden) so position: sticky keeps working inside <main>
-    <main className="min-h-screen bg-[#F5F2EA] text-[#2B2B28] overflow-x-clip">
-      {/* Hero */}
-      <section className="bg-[#1B2A38] px-6 py-24 text-[#F5F2EA] sm:py-32 border-b border-[#B08D57]/30">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="mx-auto max-w-5xl"
-        >
-          <p className="font-mono text-xs uppercase tracking-widest text-[#B08D57]">
-            Our Work
-          </p>
-          <h1 className="mt-3 font-[family-name:var(--font-space-grotesk)] text-4xl font-semibold sm:text-5xl md:text-6xl">
-            Projects
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#F5F2EA]/85">
-            A selection of surveying, GIS, and land advisory work delivered
-            for government and private clients across Kenya.
-          </p>
-        </motion.div>
-      </section>
+    <main className="overflow-x-clip bg-white">
+      <PageHeader intro="Our work" title="Projects">
+        <p>
+          A selection of surveying, GIS, structural and land advisory work
+          delivered for government and private clients across Kenya.
+        </p>
+      </PageHeader>
 
-      {/* Filter bar — sticks just below the navbar (navbar is ~61px tall, z-50) */}
-      <section className="sticky top-[61px] z-40 border-b border-[#1B2A38]/10 bg-[#F5F2EA]/95 backdrop-blur-md">
-        <div className="mx-auto max-w-6xl px-6 py-6">
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
+      {/* Filter bar — sticks just below the 61px navbar */}
+      <div className="sticky top-[61px] z-40 border-b border-line bg-white/95 backdrop-blur-md">
+        <div
+          className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-6 py-4"
+          role="group"
+          aria-label="Filter projects by type"
+        >
+          {categories.map((cat) => {
+            const isActive = activeCategory === cat;
+            return (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 ${
-                  activeCategory === cat
-                    ? 'bg-[#1B2A38] text-[#F5F2EA] shadow-sm'
-                    : 'bg-[#FAFAF7] text-[#2B2B28]/70 border border-[#1B2A38]/15 hover:border-[#1B2A38]/40 hover:bg-white'
+                aria-pressed={isActive}
+                className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  isActive ? 'bg-blue text-white' : 'bg-mist text-ink hover:bg-line'
                 }`}
               >
                 {cat}
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
-      </section>
+      </div>
 
-      {/* Projects List */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
+      <section className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
         <AnimatePresence mode="wait">
-          <motion.div key={activeCategory} className="space-y-20">
-            {filtered.map((project, index) => (
-              <motion.article
+          <motion.div
+            key={activeCategory}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="divide-y divide-line"
+          >
+            {filtered.map((project) => (
+              <article
                 key={project.id}
-                initial={{ opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
-                className="group grid grid-cols-1 gap-8 border-t border-[#1B2A38]/10 pt-14 first:border-t-0 first:pt-0 lg:grid-cols-12"
+                id={project.id}
+                className="grid scroll-mt-32 grid-cols-1 gap-10 py-14 first:pt-0 last:pb-0 lg:grid-cols-2 lg:gap-14"
               >
-                {/* Images Container */}
-                <div className="lg:col-span-6">
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {project.images.map((src, i) => (
-                      <div
-                        key={src}
-                        className={`relative overflow-hidden rounded-sm border border-[#1B2A38]/10 bg-white shadow-sm transition-all duration-300 group-hover:border-[#B08D57]/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#B08D57]/20 ${
-                          project.images.length === 1 ? 'sm:col-span-2 aspect-[4/3]' : 'aspect-square'
-                        } ${
-                          project.images.length % 2 === 1 && i === 0 ? 'sm:col-span-2 aspect-[16/9]' : ''
-                        }`}
-                      >
-                        <Image
-                          src={src}
-                          alt={`${project.title} — photo ${i + 1}`}
-                          fill
-                          className="object-cover transition-transform duration-500 ease-out hover:scale-105"
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                        />
-                      </div>
-                    ))}
-                  </div>
+                {/* Photos */}
+                <div className="grid grid-cols-1 gap-3 self-start sm:grid-cols-2">
+                  {project.images.map((src, i) => (
+                    <button
+                      key={src}
+                      type="button"
+                      onClick={() => setViewer({ projectId: project.id, index: i })}
+                      aria-label={`Enlarge photo ${i + 1} of ${project.title}`}
+                      className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-lg bg-mist ${
+                        project.images.length === 1 ? 'aspect-[4/3] sm:col-span-2' : 'aspect-square'
+                      } ${
+                        project.images.length % 2 === 1 && i === 0 ? 'aspect-[16/9] sm:col-span-2' : ''
+                      }`}
+                    >
+                      <Image
+                        src={src}
+                        alt={`${project.title}, photo ${i + 1}`}
+                        fill
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                        sizes="(max-width: 1024px) 100vw, 560px"
+                      />
+                      <span className="absolute right-2 bottom-2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink opacity-0 shadow transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="2.25">
+                          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </span>
+                    </button>
+                  ))}
                 </div>
 
-                {/* Project Details */}
-                <div className="lg:col-span-6">
+                {/* Details */}
+                <div>
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="font-mono text-xs uppercase tracking-widest text-[#B08D57]">
-                      0{index + 1} · {project.category}
-                    </span>
+                    <span className="text-sm font-semibold text-blue">{project.category}</span>
                     {project.timeframe && (
-                      <span className="rounded-full border border-[#1B2A38]/15 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[#2B2B28]/60">
-                        {project.timeframe}
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                          project.timeframe.toLowerCase() === 'ongoing'
+                            ? 'bg-beacon/20 text-ink'
+                            : 'bg-mist text-slate'
+                        }`}
+                      >
+                        {project.timeframe === 'Done' ? 'Completed' : project.timeframe}
                       </span>
                     )}
                   </div>
 
-                  <h2 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold text-[#1B2A38] leading-tight transition-colors duration-300 group-hover:text-[#B08D57]">
+                  <h2 className="font-display mt-2 text-2xl font-extrabold leading-tight text-ink sm:text-3xl">
                     {project.title}
                   </h2>
-                  <p className="mt-1 text-sm text-[#2B2B28]/70">
-                    {project.location} · {project.client}
-                  </p>
+                  <p className="mt-2 text-slate">{project.location}</p>
+                  <p className="text-sm text-slate">Client: {project.client}</p>
 
-                  <div className="mt-6 space-y-5">
+                  <div className="mt-8 space-y-6">
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#1B2A38]/50 mb-1">
-                        Challenge
-                      </p>
-                      <p className="text-sm leading-relaxed text-[#2B2B28]/85">
-                        {project.challenge}
-                      </p>
+                      <h3 className="font-display font-bold text-ink">The challenge</h3>
+                      <p className="mt-1.5 leading-relaxed text-slate">{project.challenge}</p>
                     </div>
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#1B2A38]/50 mb-1">
-                        Our Approach
-                      </p>
-                      <p className="text-sm leading-relaxed text-[#2B2B28]/85">
-                        {project.approach}
-                      </p>
+                      <h3 className="font-display font-bold text-ink">Our approach</h3>
+                      <p className="mt-1.5 leading-relaxed text-slate">{project.approach}</p>
                     </div>
-
-                    {/* Outcome Box */}
-                    <div className="rounded-sm border-l-4 border-l-[#3D5C46] bg-[#FAFAF7] p-4 border-y border-r border-y-[#1B2A38]/10 border-r-[#1B2A38]/10 transition-all duration-300 hover:border-l-[#B08D57] hover:shadow-lg hover:shadow-[#B08D57]/15">
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#1B2A38]/50 mb-1">
-                        Outcome
-                      </p>
-                      <p className="text-sm leading-relaxed text-[#1B2A38] font-medium">
-                        {project.outcome}
-                      </p>
+                    <div className="rounded-lg border-l-4 border-beacon bg-mist p-5">
+                      <h3 className="font-display font-bold text-ink">The outcome</h3>
+                      <p className="mt-1.5 leading-relaxed text-ink">{project.outcome}</p>
                     </div>
                   </div>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </motion.div>
         </AnimatePresence>
 
         {filtered.length === 0 && (
-          <p className="py-20 text-center text-[#2B2B28]/60">
-            No projects in this category yet.
+          <p className="py-20 text-center text-slate">
+            No projects in this category yet. Choose &ldquo;All&rdquo; to see every project.
           </p>
         )}
       </section>
 
-      {/* CTA Section */}
-      <motion.section
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="mx-auto max-w-5xl px-6 py-20 text-center"
-      >
-        <h2 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-semibold text-[#1B2A38]">
-          Have a project in mind?
-        </h2>
-        <p className="mt-3 text-base text-[#2B2B28]/80 max-w-xl mx-auto">
-          Tell us about it and we&apos;ll let you know how we can help —
-          from a single boundary survey to a full multi-discipline project.
-        </p>
-        <div className="mt-8">
-          <Link
-            href="/contact"
-            className="inline-block rounded-sm bg-[#B08D57] px-6 py-3 font-medium text-[#1B2A38] transition-all duration-300 hover:bg-[#c49f68] hover:-translate-y-0.5 hover:shadow-md"
-          >
-            Start a Conversation
-          </Link>
-        </div>
-      </motion.section>
+      {viewer && viewerProject && (
+        <PhotoViewer
+          title={viewerProject.title}
+          images={viewerProject.images}
+          index={viewer.index}
+          onChange={(index) => setViewer({ projectId: viewerProject.id, index })}
+          onClose={() => setViewer(null)}
+        />
+      )}
+
+      <QuoteCTA
+        title="Have a project in mind?"
+        text="Tell us about it and we’ll explain how we can help, from a single boundary survey to a full multi-discipline project."
+      />
     </main>
   );
 }

@@ -36,48 +36,50 @@ const team: TeamMember[] = [
 
 export default function TeamGallery() {
   return (
-    <section className="bg-[#FAFAF7] py-20">
+    <section className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-6xl px-6">
-        <p className="font-mono text-xs uppercase tracking-widest text-[#B08D57]">
-          Meet the Team
-        </p>
-        <h2 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-3xl font-semibold text-[#1B2A38] sm:text-4xl">
-          The people behind the work
-        </h2>
+        <div className="max-w-2xl">
+          <h2 className="font-display text-3xl font-extrabold text-ink sm:text-4xl">
+            The people behind the work
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-slate">
+            Surveyors, geospatial analysts, engineers and planners, most of
+            them out in the field on any given day.
+          </p>
+        </div>
 
-        {/* Flex + justify-center (instead of a fixed grid) so an incomplete last row is centred, not left-stranded */}
-        <div className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-10">
+        {/* Flex + justify-center so an incomplete last row is centred */}
+        <ul className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-10">
           {team.map((member) => (
-            <div
+            <li
               key={member.name}
-              className="group w-[calc(50%_-_12px)] text-center transition-transform duration-300 hover:-translate-y-1 sm:w-[calc(25%_-_18px)]"
+              className="group w-[calc(50%_-_12px)] text-center sm:w-[calc(33.333%_-_16px)] lg:w-[calc(25%_-_18px)]"
             >
-              {/* Photo circle: border, glow and zoom on hover */}
-              <div className="relative mx-auto aspect-square w-full max-w-[180px] overflow-hidden rounded-full border-2 border-[#B08D57]/30 bg-[#1B2A38]/5 transition-all duration-300 group-hover:border-[#B08D57] group-hover:shadow-lg group-hover:shadow-[#B08D57]/25">
+              <div className="relative mx-auto aspect-square w-full max-w-[168px] overflow-hidden rounded-full bg-mist ring-4 ring-mist">
                 {member.image ? (
                   <Image
                     src={member.image}
                     alt={member.name}
                     fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    sizes="180px"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                    sizes="168px"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center">
-                    <span className="font-[family-name:var(--font-space-grotesk)] text-3xl font-semibold text-[#1B2A38]/30 transition-transform duration-300 group-hover:scale-110">
+                  <div className="flex h-full w-full items-center justify-center bg-blue">
+                    <span className="font-display text-4xl font-extrabold text-white">
                       {member.name.charAt(0)}
                     </span>
                   </div>
                 )}
               </div>
 
-              <p className="mt-4 font-[family-name:var(--font-space-grotesk)] font-semibold text-[#1B2A38] transition-colors duration-300 group-hover:text-[#B08D57]">
+              <p className="font-display mt-4 font-bold text-ink">
                 {member.portfolio ? (
                   <a
                     href={member.portfolio}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline decoration-[#B08D57]/50 underline-offset-4 transition-colors hover:text-[#B08D57]"
+                    className="underline decoration-beacon decoration-2 underline-offset-4 hover:text-blue"
                   >
                     {member.name}
                   </a>
@@ -85,10 +87,10 @@ export default function TeamGallery() {
                   member.name
                 )}
               </p>
-              <p className="mt-1 text-xs text-[#2B2B28]/70">{member.title}</p>
-            </div>
+              <p className="mt-1 text-sm text-slate">{member.title}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

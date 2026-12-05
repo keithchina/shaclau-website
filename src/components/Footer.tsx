@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 const socials = [
@@ -39,38 +40,102 @@ const socials = [
   },
 ];
 
+const pages = [
+  { href: '/about', label: 'About us' },
+  { href: '/services', label: 'Services' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const services = [
+  { href: '/services#surveying', label: 'Land & topographical surveying' },
+  { href: '/services#gis', label: 'GIS & spatial analytics' },
+  { href: '/services#structural', label: 'Structural engineering' },
+  { href: '/services#advisory', label: 'Land administration & advisory' },
+];
+
 export default function Footer() {
   return (
-    <footer className="bg-[#1B2A38] px-6 py-12 text-[#F5F2EA]">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 sm:flex-row sm:justify-between">
-        <div className="text-center sm:text-left">
-          <p className="font-[family-name:var(--font-space-grotesk)] font-semibold">
-            Shaclau Enterprise Ltd
+    <footer className="bg-ink text-white">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.3fr]">
+        <div>
+          <div className="flex items-center gap-3">
+            <Image src="/images/brand/logo.png" alt="" width={56} height={56} className="h-14 w-14" />
+            <div className="leading-none">
+              <p className="font-display text-xl font-extrabold">SHACLAU</p>
+              <p className="mt-1 text-xs text-white/60">Enterprise Ltd</p>
+            </div>
+          </div>
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/70">
+            Building dreams, creating opportunities. Land surveying, GIS and
+            structural engineering from Kitale, for clients across Kenya.
           </p>
-          <p className="mt-1 text-xs text-[#F5F2EA]/60">
-            Ambwere Plaza, Kitale · Trans-Nzoia County, Kenya
-          </p>
+          <div className="mt-6 flex gap-3">
+            {socials.map((social) => (
+              <Link
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-beacon hover:text-ink"
+              >
+                {social.icon}
+              </Link>
+            ))}
+          </div>
         </div>
 
-        <div className="flex gap-4">
-          {socials.map((social) => (
-            <Link
-              key={social.name}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={social.name}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F5F2EA]/20 text-[#F5F2EA]/80 transition-colors hover:border-[#B08D57] hover:text-[#B08D57]"
-            >
-              {social.icon}
-            </Link>
-          ))}
+        <nav aria-label="Footer pages">
+          <h2 className="font-display text-sm font-bold text-beacon">Company</h2>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            {pages.map((p) => (
+              <li key={p.href}>
+                <Link href={p.href} className="text-white/75 hover:text-white">
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Footer services">
+          <h2 className="font-display text-sm font-bold text-beacon">Services</h2>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            {services.map((p) => (
+              <li key={p.href}>
+                <Link href={p.href} className="text-white/75 hover:text-white">
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="font-display text-sm font-bold text-beacon">Visit or call</h2>
+          <address className="mt-4 space-y-2.5 text-sm not-italic text-white/75">
+            <p>
+              Ambwere Plaza, Kitale
+              <br />
+              Trans-Nzoia County, Kenya
+            </p>
+            <p>
+              <a href="tel:+254759388987" className="hover:text-white">+254 759 388 987</a>
+            </p>
+            <p>
+              <a href="mailto:shaclaultd@gmail.com" className="hover:text-white">shaclaultd@gmail.com</a>
+            </p>
+          </address>
+          <p className="mt-4 text-xs tabular-nums text-white/45">1.0149° N, 35.0007° E</p>
         </div>
       </div>
 
-      <p className="mt-8 text-center text-xs text-[#F5F2EA]/40">
-        © {new Date().getFullYear()} Shaclau Enterprise Ltd. All rights reserved.
-      </p>
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-6xl px-6 py-6 text-xs text-white/50">
+          © {new Date().getFullYear()} Shaclau Enterprise Ltd. All rights reserved.
+        </p>
+      </div>
     </footer>
   );
 }

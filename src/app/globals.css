@@ -1,26 +1,180 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Shaclau brand tokens — taken from the logo.
+  blue    : the logo's royal blue (primary, links, CTA band)
+  ink     : deep blue for dark sections and headings
+  beacon  : the logo's orange / hi-vis vest orange (primary actions)
+  mist    : cool light background for alternating sections
+  slate   : secondary text
+*/
+@theme {
+  --color-blue: #0b3f94;
+  --color-blue-light: #2f63c4;
+  --color-ink: #0a1f47;
+  --color-beacon: #f5a21d;
+  --color-beacon-dark: #d9860a;
+  --color-mist: #eef3fa;
+  --color-slate: #4a5878;
+  --color-line: #d7e0ee;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-display: var(--font-archivo), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Older pages still reference the previous heading font variable;
+     point it at the new display face so every page shares one type system. */
+  --font-space-grotesk: var(--font-archivo);
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+/* Archivo is a variable font with a width axis — headings use it semi-expanded,
+   like the lettering on a site signboard. */
+.font-display {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-beacon);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hero reticle: the crosshair sweeps in and locks onto the GNSS antenna,
+   holds, releases, and re-acquires — an 8-second cycle that repeats. */
+@keyframes reticle-lock {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.8) rotate(-45deg);
+  }
+  11% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.94) rotate(4deg);
+  }
+  15%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  88% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.12) rotate(10deg);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.8) rotate(-45deg);
+  }
+}
+
+/* A ring that ripples out the moment the reticle locks ("fix acquired") */
+@keyframes reticle-pulse {
+  0%,
+  13% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  15% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  32%,
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.reticle-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: reticle-pulse 8s ease-out 0.35s infinite both;
+}
+
+@keyframes tag-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reticle {
+  animation: reticle-lock 8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s infinite both;
+}
+
+/* Reduced motion: no looping — show the reticle already locked on */
+@media (prefers-reduced-motion: reduce) {
+  .reticle {
+    animation: none;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  .reticle-pulse {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.reticle-tag {
+  animation: tag-in 0.5s ease-out 1.35s both;
+}
+
+/* Map: project beacons drop into place when their survey line arrives */
+@keyframes beacon-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.beacon-drop {
+  animation: beacon-drop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Headers: contour lines drift very slowly, like terrain under a moving survey */
+@keyframes contour-drift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-40px, 14px);
+  }
+}
+
+.contour-drift {
+  animation: contour-drift 28s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beacon-drop,
+  .contour-drift {
+    animation: none;
+  }
 }

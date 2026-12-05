@@ -1,79 +1,54 @@
 type EquipmentItem = {
   name: string;
-  category: string;
+  detail: string;
 };
 
 const hardware: EquipmentItem[] = [
-  { name: 'RTK GNSS Receivers', category: 'Hi-Target, Foif, Stonex GPS/GNSS Positioning' },
-  { name: 'Total Stations', category: 'Precision Angle & Distance Measurement' },
-  { name: 'UAV Survey Drones', category: 'Aerial Mapping & Photogrammetry' },
+  { name: 'RTK GNSS receivers', detail: 'Hi-Target, Foif and Stonex positioning' },
+  { name: 'Total stations', detail: 'Precision angle and distance measurement' },
+  { name: 'UAV survey drones', detail: 'Aerial mapping and photogrammetry' },
 ];
 
 const software: EquipmentItem[] = [
-  { name: 'ArcGIS Pro', category: 'Spatial Analysis & Cartography' },
-  { name: 'QGIS', category: 'Open-Source GIS Processing' },
-  { name: 'Autodesk Civil 3D', category: 'Terrain & Infrastructure Modeling' },
-  { name: 'AutoCAD', category: 'Structural & Site Drafting' },
+  { name: 'ArcGIS Pro', detail: 'Spatial analysis and cartography' },
+  { name: 'QGIS', detail: 'Open-source GIS processing' },
+  { name: 'Autodesk Civil 3D', detail: 'Terrain and infrastructure modelling' },
+  { name: 'AutoCAD', detail: 'Structural and site drafting' },
 ];
+
+function EquipmentList({ title, items }: { title: string; items: EquipmentItem[] }) {
+  return (
+    <div>
+      <h3 className="font-display text-lg font-bold text-beacon">{title}</h3>
+      <dl className="mt-4 divide-y divide-white/10 border-t border-white/10">
+        {items.map((item) => (
+          <div key={item.name} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+            <dt className="font-semibold text-white">{item.name}</dt>
+            <dd className="text-sm text-white/65 sm:text-right">{item.detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
 
 export default function EquipmentShowcase() {
   return (
-    <section className="bg-[#1B2A38] py-20 text-[#F5F2EA]">
+    <section className="bg-ink py-20 text-white lg:py-28">
       <div className="mx-auto max-w-6xl px-6">
-        <p className="font-mono text-xs uppercase tracking-widest text-[#B08D57]">
-          Technology &amp; Equipment
-        </p>
-        <h2 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-3xl font-semibold sm:text-4xl">
-          Field hardware &amp; software stack
-        </h2>
-        <p className="mt-3 max-w-xl text-[#F5F2EA]/75">
-          Every deliverable is backed by survey-grade instruments and
-          industry-standard software—the same tools used on large-scale
-          national infrastructure projects.
-        </p>
-
-        {/* Hardware */}
-        <div className="mt-12">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-[#F5F2EA]/50">
-            Field Hardware
+        <div className="max-w-2xl">
+          <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
+            Survey-grade instruments, industry-standard software
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-white/75">
+            Every deliverable is backed by the same equipment and tools used on
+            large national infrastructure projects.
           </p>
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {hardware.map((item) => (
-              <div
-                key={item.name}
-                className="group rounded-sm border border-[#F5F2EA]/10 bg-[#F5F2EA]/5 p-5 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#B08D57] hover:bg-[#F5F2EA]/10 hover:shadow-lg"
-              >
-                <p className="font-[family-name:var(--font-space-grotesk)] font-semibold text-[#F5F2EA] transition-colors duration-300 group-hover:text-[#B08D57]">
-                  {item.name}
-                </p>
-                <p className="mt-1 text-xs text-[#F5F2EA]/60 group-hover:text-[#F5F2EA]/80">
-                  {item.category}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
 
-        {/* Software */}
-        <div className="mt-8">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-[#F5F2EA]/50">
-            Software Stack
-          </p>
-          <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {software.map((item) => (
-              <div
-                key={item.name}
-                className="group rounded-sm border border-[#F5F2EA]/10 bg-[#F5F2EA]/5 p-5 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#B08D57] hover:bg-[#F5F2EA]/10 hover:shadow-lg"
-              >
-                <p className="font-[family-name:var(--font-space-grotesk)] font-semibold text-[#F5F2EA] transition-colors duration-300 group-hover:text-[#B08D57]">
-                  {item.name}
-                </p>
-                <p className="mt-1 text-xs text-[#F5F2EA]/60 group-hover:text-[#F5F2EA]/80">
-                  {item.category}
-                </p>
-              </div>
-            ))}
-          </div>
+        <div className="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <EquipmentList title="In the field" items={hardware} />
+          <EquipmentList title="In the office" items={software} />
         </div>
       </div>
     </section>

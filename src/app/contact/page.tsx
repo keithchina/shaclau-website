@@ -2,16 +2,21 @@
 
 import dynamic from 'next/dynamic';
 import ContactForm from '@/components/ContactForm';
+import PageHeader from '@/components/PageHeader';
 
-// Dynamically import ContactMap with SSR disabled to prevent Leaflet window errors
+// Leaflet needs the browser window, so the map loads on the client only
 const ContactMap = dynamic(() => import('@/components/LocationMap'), {
   ssr: false,
   loading: () => (
-    <div className="h-96 w-full animate-pulse rounded-sm border border-[#1B2A38]/15 bg-[#FAFAF7] flex items-center justify-center text-xs font-mono uppercase tracking-wider text-[#1B2A38]/50">
-      Loading interactive map...
+    <div className="flex h-[26rem] w-full animate-pulse items-center justify-center rounded-lg bg-line/60 text-sm text-slate">
+      Loading map…
     </div>
   ),
 });
+
+const whatsappHref = `https://wa.me/254719406262?text=${encodeURIComponent(
+  "Hi Shaclau Enterprise Ltd, I'd like to enquire about a project."
+)}`;
 
 const officeCoordinates = '1.0149396439395928,35.00065476779693';
 const googleMapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${officeCoordinates}`;
@@ -63,79 +68,78 @@ const details = [
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-[#F5F2EA] text-[#2B2B28]">
-      {/* Hero Header */}
-      <section className="relative overflow-hidden bg-[#1B2A38] px-6 py-24 text-[#F5F2EA] sm:py-32 border-b border-[#B08D57]/30">
-        <ContourPattern />
-        <div className="relative mx-auto max-w-5xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#B08D57]">
-            Get In Touch
-          </p>
-          <h1 className="mt-3 font-[family-name:var(--font-space-grotesk)] text-4xl font-semibold sm:text-5xl md:text-6xl">
-            Contact Us
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#F5F2EA]/85">
-            Reach out for a survey quote, structural consultation, or to
-            discuss a project—our team responds within one business day.
-          </p>
-        </div>
-      </section>
+    <main className="overflow-x-clip bg-mist">
+      <PageHeader intro="Contact us" title="Let’s talk about your site">
+        <p>
+          Ask for a survey quote, book a structural consultation or talk
+          through a project. We reply within one business day.
+        </p>
+      </PageHeader>
 
-      {/* Form + Details */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-5">
+      <section className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-5 lg:gap-14">
           {/* Form */}
           <div className="lg:col-span-3">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#B08D57]">
-              Send a Message
-            </p>
-            <h2 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold text-[#1B2A38]">
-              Tell us about your project
-            </h2>
-            <div className="mt-6">
-              <ContactForm />
+            <div className="rounded-xl bg-white p-6 ring-1 ring-line sm:p-9">
+              <h2 className="font-display text-2xl font-extrabold text-ink">
+                Tell us about your project
+              </h2>
+              <p className="mt-2 text-slate">
+                The more you share about the location, size and timing, the
+                faster we can quote.
+              </p>
+              <div className="mt-7">
+                <ContactForm />
+              </div>
             </div>
           </div>
 
           {/* Office details */}
           <div className="lg:col-span-2">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#B08D57]">
-              Our Office
-            </p>
-            <h2 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold text-[#1B2A38]">
-              Ambwere Plaza, Kitale
-            </h2>
+            <h2 className="font-display text-2xl font-extrabold text-ink">Visit or call</h2>
 
-            <div className="mt-6 space-y-3">
+            <ul className="mt-6 space-y-5">
               {details.map((item) => {
                 const content = (
-                  <div className="flex items-start gap-4 rounded-sm border-l-4 border-l-[#3D5C46] bg-[#FAFAF7] p-4 border-y border-r border-y-[#1B2A38]/10 border-r-[#1B2A38]/10 transition-shadow hover:shadow-sm">
-                    <span className="mt-0.5 shrink-0 text-[#B08D57]">{item.icon}</span>
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#1B2A38]/50">
-                        {item.label}
-                      </p>
-                      <p className="mt-1 whitespace-pre-line text-sm font-medium text-[#1B2A38]">
+                  <>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue text-white">
+                      {item.icon}
+                    </span>
+                    <span>
+                      <span className="block text-sm text-slate">{item.label}</span>
+                      <span className="mt-0.5 block whitespace-pre-line font-semibold text-ink group-hover:text-blue">
                         {item.value}
-                      </p>
-                    </div>
-                  </div>
+                      </span>
+                    </span>
+                  </>
                 );
-                return item.href ? (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    target={item.href.startsWith('http') ? '_blank' : undefined}
-                    rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="block"
-                  >
-                    {content}
-                  </a>
-                ) : (
-                  <div key={item.label}>{content}</div>
+                return (
+                  <li key={item.label}>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target={item.href.startsWith('http') ? '_blank' : undefined}
+                        rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        className="group flex items-start gap-4"
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      <div className="flex items-start gap-4">{content}</div>
+                    )}
+                  </li>
                 );
               })}
-            </div>
+            </ul>
+
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-6 py-3.5 font-semibold text-white transition-colors hover:bg-[#1ebe5b]"
+            >
+              Chat with us on WhatsApp
+            </a>
 
             <div className="mt-8">
               <ContactMap />
@@ -144,26 +148,5 @@ export default function ContactPage() {
         </div>
       </section>
     </main>
-  );
-}
-
-function ContourPattern() {
-  return (
-    <svg
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.12]"
-      viewBox="0 0 800 400"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-    >
-      {[60, 110, 160, 210, 260].map((r, i) => (
-        <path
-          key={r}
-          d={`M ${-50 + i * 10} 400 C ${150 + i * 20} ${320 - r}, ${500 - i * 15} ${340 - r}, ${850 - i * 10} ${140 - i * 20}`}
-          fill="none"
-          stroke="#B08D57"
-          strokeWidth="1.5"
-        />
-      ))}
-    </svg>
   );
 }

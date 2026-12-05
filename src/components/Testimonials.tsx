@@ -37,47 +37,34 @@ const testimonials: Testimonial[] = [
 
 export default function Testimonials() {
   return (
-    <section className="bg-[#1B2A38] py-20 text-[#F5F2EA]">
+    <section className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="text-center">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#B08D57]">
-            Client Feedback
-          </p>
-          <h2 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-3xl font-semibold sm:text-4xl">
-            What Our Clients Say
+        <div className="max-w-2xl">
+          <h2 className="font-display text-3xl font-extrabold text-ink sm:text-4xl">
+            What our clients say
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-[#F5F2EA]/80">
-            Trusted by government bodies, private landowners, and civil engineers across Kenya for precision and statutory compliance.
+          <p className="mt-4 text-lg leading-relaxed text-slate">
+            Government bodies, private landowners and civil engineers rely on
+            us for accurate work that passes statutory review.
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {testimonials.map((item, index) => (
-            <div
-              key={index}
-              className="flex flex-col justify-between rounded-sm border border-[#B08D57]/20 bg-[#FAFAF7]/5 p-6 backdrop-blur-sm"
-            >
-              <div>
-                <span className="font-mono text-xs text-[#B08D57] uppercase tracking-wider">
-                  {item.projectType}
-                </span>
-                <p className="mt-4 text-sm leading-relaxed text-[#F5F2EA]/90 italic">
-                  &ldquo;{item.quote}&rdquo;
+        <div className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
+          {testimonials.map((item) => (
+            <figure key={item.author} className="flex flex-col border-t-[3px] border-beacon pt-6">
+              <p className="text-sm font-semibold text-blue">{item.projectType}</p>
+              <blockquote className="mt-4 flex-1 text-[17px] leading-relaxed text-ink">
+                &ldquo;{item.quote}&rdquo;
+              </blockquote>
+              <figcaption className="mt-6">
+                <p className="font-display font-bold text-ink">{item.author}</p>
+                <p className="mt-0.5 text-sm text-slate">
+                  {item.role}
+                  {item.organization ? `, ${item.organization}` : ''}
                 </p>
-              </div>
-
-              <div className="mt-6 border-t border-[#F5F2EA]/10 pt-4">
-                <p className="font-[family-name:var(--font-space-grotesk)] font-semibold text-[#F5F2EA]">
-                  {item.author}
-                </p>
-                <p className="text-xs text-[#F5F2EA]/70">
-                  {item.role} {item.organization ? `· ${item.organization}` : ''}
-                </p>
-                <p className="mt-1 text-[11px] font-mono text-[#B08D57]">
-                  {item.location}
-                </p>
-              </div>
-            </div>
+                <p className="mt-0.5 text-sm text-slate">{item.location}</p>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>

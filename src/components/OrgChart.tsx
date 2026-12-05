@@ -1,6 +1,3 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
 
 type Department = {
@@ -52,134 +49,82 @@ const departments: Department[] = [
 ];
 
 export default function OrgChart() {
-  const [activeDept, setActiveDept] = useState<string | null>(null);
-
   return (
-    <section className="bg-[#F5F2EA] py-24 border-y border-[#1B2A38]/10">
-      <div className="mx-auto max-w-7xl px-6">
-        {/* Section Header */}
-        <div className="max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#B08D57]">
-            Corporate Governance & Operations
-          </p>
-          <h2 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-3xl font-semibold text-[#1B2A38] sm:text-4xl">
-            Leadership & Technical Hierarchy
+    <section className="bg-mist py-20 lg:py-28">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="max-w-2xl">
+          <h2 className="font-display text-3xl font-extrabold text-ink sm:text-4xl">
+            How we are organised
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#2B2B28]/80">
-            Shaclau Enterprise Ltd operates through four specialized technical divisions under executive management oversight, ensuring every cadastral survey, structural design, and spatial dataset adheres to professional standards.
+          <p className="mt-4 text-lg leading-relaxed text-slate">
+            Four technical divisions work under one management team, so every
+            cadastral survey, structural design and spatial dataset meets the
+            same professional standard.
           </p>
         </div>
 
-        {/* Hierarchy Tree */}
-        <div className="mt-16 flex flex-col items-center">
-          {/* Tier 1: Board of Directors */}
-          <TierNode
-            label="Board of Directors"
-            subtext="Strategic Oversight & Corporate Governance"
-            tone="ink"
-          />
+        {/* Hierarchy tree */}
+        <div className="mt-14 flex flex-col items-center">
+          <TierNode label="Board of Directors" subtext="Strategic oversight and corporate governance" tone="ink" />
+          <Connector />
+          <TierNode label="Managing Director / CEO" subtext="Executive management and technical direction" tone="blue" />
           <Connector />
 
-          {/* Tier 2: Executive Management */}
-          <TierNode
-            label="Managing Director / CEO"
-            subtext="Executive Management & Technical Direction"
-            tone="brass"
-          />
-          <Connector />
-
-          {/* Tier 3: Department Grid */}
-          <div className="relative mt-2 grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {/* Desktop Horizontal Connecting Line */}
+          <div className="relative w-full">
+            {/* Horizontal line joining the four divisions (desktop) */}
             <div
-              className="pointer-events-none absolute -top-8 left-[12.5%] right-[12.5%] hidden h-px bg-[#1B2A38]/30 lg:block"
+              className="pointer-events-none absolute top-0 left-[12.5%] right-[12.5%] hidden h-0.5 bg-blue/25 lg:block"
               aria-hidden="true"
             />
+          <ul className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
 
-            {departments.map((dept) => {
-              const isSelected = activeDept === dept.id;
-              return (
-                <div
-                  key={dept.id}
-                  onMouseEnter={() => setActiveDept(dept.id)}
-                  onMouseLeave={() => setActiveDept(null)}
-                  className={`flex flex-col text-left transition-all duration-300 ${
-                    isSelected ? 'transform -translate-y-1' : ''
-                  }`}
-                >
-                  {/* Vertical Connector Line */}
-                  <div
-                    className="pointer-events-none mx-auto hidden h-8 w-px bg-[#1B2A38]/30 lg:block"
-                    aria-hidden="true"
-                  />
+            {departments.map((dept) => (
+              <li key={dept.id} className="flex flex-col">
+                <div className="mx-auto hidden h-8 w-0.5 bg-blue/25 lg:block" aria-hidden="true" />
 
-                  {/* Department Card */}
-                  <div className="flex flex-col justify-between h-full rounded-sm border-t-4 border-t-[#3D5C46] bg-[#FAFAF7] p-6 shadow-sm border-x border-b border-x-[#1B2A38]/10 border-b-[#1B2A38]/10 transition-all duration-300 hover:border-t-[#B08D57] hover:shadow-xl hover:shadow-[#B08D57]/20">
+                <div className="flex h-full flex-col rounded-xl bg-white p-6 ring-1 ring-line">
+                  <h3 className="font-display text-lg font-bold leading-snug text-ink">{dept.head}</h3>
+                  <p className="mt-1 text-sm font-semibold text-blue">{dept.title}</p>
+
+                  <p className="mt-4 text-sm leading-relaxed text-slate">{dept.responsibilities}</p>
+
+                  <dl className="mt-5 space-y-4 border-t border-line pt-5 text-sm">
                     <div>
-                      {/* Department Title */}
-                      <p className="font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-[#1B2A38] leading-tight">
-                        {dept.head}
-                      </p>
-                      <p className="mt-1 font-mono text-xs text-[#B08D57] font-medium">
-                        {dept.title}
-                      </p>
-
-                      <hr className="my-4 border-[#1B2A38]/10" />
-
-                      {/* Responsibilities */}
-                      <p className="text-xs text-[#2B2B28]/80 leading-relaxed">
-                        {dept.responsibilities}
-                      </p>
-
-                      {/* Team Composition */}
-                      <div className="mt-4 rounded-sm bg-[#F5F2EA] p-3 border border-[#1B2A38]/5">
-                        <p className="font-mono text-[10px] uppercase text-[#1B2A38]/60 font-semibold tracking-wider">
-                          Operational Team
-                        </p>
-                        <p className="mt-1 text-xs font-medium text-[#1B2A38]">
-                          {dept.team}
-                        </p>
-                      </div>
+                      <dt className="text-slate">Team</dt>
+                      <dd className="mt-0.5 font-medium text-ink">{dept.team}</dd>
                     </div>
-
-                    {/* Key Deliverable Tags */}
-                    <div className="mt-6">
-                      <p className="font-mono text-[10px] uppercase text-[#1B2A38]/60 font-semibold tracking-wider mb-2">
-                        Core Deliverables
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
+                    <div>
+                      <dt className="text-slate">Key deliverables</dt>
+                      <dd className="mt-2 flex flex-wrap gap-1.5">
                         {dept.outputs.map((item) => (
-                          <span
-                            key={item}
-                            className="inline-block rounded-xs bg-[#1B2A38]/5 px-2 py-0.5 font-mono text-[10px] text-[#1B2A38] border border-[#1B2A38]/10"
-                          >
+                          <span key={item} className="rounded-full bg-mist px-2.5 py-1 text-xs font-medium text-ink">
                             {item}
                           </span>
                         ))}
-                      </div>
+                      </dd>
                     </div>
-                  </div>
+                  </dl>
                 </div>
-              );
-            })}
+              </li>
+            ))}
+          </ul>
           </div>
         </div>
 
-        {/* Quality Assurance Note */}
-        <div className="mt-16 rounded-sm border-l-4 border-l-[#B08D57] bg-[#FAFAF7] p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="mt-14 flex flex-col justify-between gap-5 rounded-xl bg-ink p-7 text-white md:flex-row md:items-center">
           <div>
-            <h4 className="font-[family-name:var(--font-space-grotesk)] text-base font-semibold text-[#1B2A38]">
-              Cross-Disciplinary Quality Assurance
-            </h4>
-            <p className="mt-1 text-xs text-[#2B2B28]/80 max-w-2xl">
-              All four departments operate off a unified coordinate database, ensuring structural engineering designs and town planning layouts seamlessly match field-verified cadastral boundaries.
+            <h3 className="font-display text-lg font-bold">Quality assurance across all four divisions</h3>
+            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-white/75">
+              Every division works from one shared coordinate database, so
+              structural designs and planning layouts match the field-verified
+              cadastral boundaries.
             </p>
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-sm bg-[#1B2A38] px-5 py-2.5 font-mono text-xs text-[#F5F2EA] transition-colors hover:bg-[#B08D57] hover:text-[#1B2A38] shrink-0"
+            className="shrink-0 rounded-md bg-beacon px-5 py-3 text-center text-sm font-semibold text-ink transition-colors hover:bg-beacon-dark"
           >
-            Consult Our Team
+            Consult our team
           </Link>
         </div>
       </div>
@@ -187,38 +132,19 @@ export default function OrgChart() {
   );
 }
 
-function TierNode({
-  label,
-  subtext,
-  tone,
-}: {
-  label: string;
-  subtext: string;
-  tone: 'ink' | 'brass';
-}) {
-  const isInk = tone === 'ink';
+function TierNode({ label, subtext, tone }: { label: string; subtext: string; tone: 'ink' | 'blue' }) {
   return (
     <div
-      className={`w-full max-w-md rounded-sm px-8 py-4 text-center border shadow-sm ${
-        isInk
-          ? 'bg-[#1B2A38] text-[#F5F2EA] border-[#1B2A38]'
-          : 'bg-[#B08D57] text-[#1B2A38] border-[#B08D57]'
+      className={`w-full max-w-md rounded-xl px-8 py-4 text-center text-white ${
+        tone === 'ink' ? 'bg-ink' : 'bg-blue'
       }`}
     >
-      <p className="font-[family-name:var(--font-space-grotesk)] font-semibold text-lg leading-none">
-        {label}
-      </p>
-      <p
-        className={`mt-1 font-mono text-xs ${
-          isInk ? 'text-[#F5F2EA]/70' : 'text-[#1B2A38]/80'
-        }`}
-      >
-        {subtext}
-      </p>
+      <p className="font-display text-lg font-bold leading-tight">{label}</p>
+      <p className="mt-1 text-sm text-white/75">{subtext}</p>
     </div>
   );
 }
 
 function Connector() {
-  return <div className="h-8 w-px bg-[#1B2A38]/30" aria-hidden="true" />;
+  return <div className="h-8 w-0.5 bg-blue/25" aria-hidden="true" />;
 }

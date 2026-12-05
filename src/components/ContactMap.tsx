@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 
 const LocationMap = dynamic(() => import('@/components/LocationMap'), {
   ssr: false,
-  loading: () => <div className="h-96 w-full animate-pulse rounded-sm bg-[#1B2A38]/5" />,
+  loading: () => <div className="h-96 w-full animate-pulse rounded-lg bg-line/60" />,
 });
 
 export default function ContactMap() {

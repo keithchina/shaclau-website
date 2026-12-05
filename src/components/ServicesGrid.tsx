@@ -1,64 +1,104 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
-type Pillar = {
+type Service = {
   title: string;
   description: string;
   href: string;
+  linkLabel: string;
+  image: string;
+  imageAlt: string;
 };
 
-const pillars: Pillar[] = [
+const services: Service[] = [
   {
-    title: 'Land & Topographical Surveying',
-    description: 'Cadastral mapping, RTK topo surveys, boundary verification, and cut-and-fill analysis.',
+    title: 'Land & topographical surveying',
+    description:
+      'Cadastral mapping, RTK topographical surveys, boundary verification and cut-and-fill analysis.',
     href: '/services#surveying',
+    linkLabel: 'Surveying services',
+    image: '/images/projects/setting-out/02.jpg',
+    imageAlt: 'Survey team setting out a site with GNSS equipment',
   },
   {
-    title: 'GIS & Spatial Analytics',
-    description: 'Spatial network analysis, terrain modeling, and custom WebGIS mapping tools.',
+    title: 'GIS & spatial analytics',
+    description:
+      'Spatial network analysis, terrain modelling and custom WebGIS mapping tools.',
     href: '/services#gis',
+    linkLabel: 'GIS services',
+    image: '/images/projects/topographical-bomet/02.jpg',
+    imageAlt: 'Surveyors reviewing field data on a GNSS controller',
   },
   {
-    title: 'Structural Engineering',
-    description: 'Structural integrity audits, reinforced concrete/steel design, and site supervision.',
+    title: 'Structural engineering',
+    description:
+      'Structural integrity audits, reinforced concrete and steel design, and site supervision.',
     href: '/services#structural',
+    linkLabel: 'Structural services',
+    image: '/images/projects/affordable-housing/01.jpg',
+    imageAlt: 'Engineers supervising groundworks at the Suam affordable housing site',
   },
   {
-    title: 'Land Administration & Advisory',
-    description: 'Subdivisions, title processing assistance, and land use compliance.',
+    title: 'Land administration & advisory',
+    description:
+      'Subdivisions, title processing assistance, change of use and land use compliance.',
     href: '/services#advisory',
+    linkLabel: 'Advisory services',
+    image: '/images/projects/change-of-use/01.jpg',
+    imageAlt: 'Surveyors on a parcel during a change-of-use survey',
   },
 ];
 
 export default function ServicesGrid() {
   return (
-    <section className="bg-[#F5F2EA] py-20">
-      <div className="mx-auto max-w-6xl px-6">
-        <p className="font-mono text-xs uppercase tracking-widest text-[#B08D57]">
-          Core Capabilities
-        </p>
-        <h2 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-3xl font-semibold text-[#1B2A38] sm:text-4xl">
-          What we deliver
-        </h2>
-
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((pillar) => (
-            <Link
-              key={pillar.title}
-              href={pillar.href}
-              className="group flex flex-col rounded-sm border-l-4 border-l-[#3D5C46] bg-[#FAFAF7] p-6 shadow-sm border-y border-r border-y-[#1B2A38]/10 border-r-[#1B2A38]/10 transition-shadow hover:shadow-md"
-            >
-              <h3 className="font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-[#1B2A38]">
-                {pillar.title}
-              </h3>
-              <p className="mt-2 text-sm text-[#2B2B28]/80 leading-relaxed">
-                {pillar.description}
-              </p>
-              <span className="mt-4 text-sm font-medium text-[#B08D57] group-hover:underline">
-                Learn more →
-              </span>
-            </Link>
-          ))}
+    <section className="bg-mist py-20 lg:py-28">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className="font-display text-3xl font-extrabold text-ink sm:text-4xl">
+            What we do
+          </h2>
+          <p className="mt-4 max-w-md text-lg leading-relaxed text-slate">
+            One team from the first beacon to the final structure: we survey
+            the land, map it, engineer what goes on it and handle the
+            paperwork with the authorities.
+          </p>
+          <Link
+            href="/services"
+            className="mt-6 inline-block font-semibold text-blue underline decoration-beacon decoration-2 underline-offset-4 hover:text-ink"
+          >
+            See all services
+          </Link>
         </div>
+
+        <ul className="divide-y divide-line border-y border-line">
+          {services.map((s) => (
+            <li key={s.href}>
+              <Link
+                href={s.href}
+                className="group grid grid-cols-[96px_1fr] items-start gap-5 py-7 sm:grid-cols-[150px_1fr] sm:gap-7"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+                  <Image
+                    src={s.image}
+                    alt={s.imageAlt}
+                    fill
+                    sizes="150px"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                  />
+                </div>
+                <div>
+                  <h3 className="font-display text-xl font-bold text-ink group-hover:text-blue">
+                    {s.title}
+                  </h3>
+                  <p className="mt-2 leading-relaxed text-slate">{s.description}</p>
+                  <span className="mt-3 inline-block text-sm font-semibold text-blue">
+                    {s.linkLabel}
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, IBM_Plex_Sans } from "next/font/google";
+import { Archivo, IBM_Plex_Sans } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import "./globals.css";
@@ -43,9 +43,10 @@ const jsonLd = {
     "Land surveying, GIS and spatial analytics, structural engineering, and land advisory services across Kenya.",
 };
 
-const spaceGrotesk = Space_Grotesk({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  axes: ["wdth"],
+  variable: "--font-archivo",
 });
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -56,8 +57,12 @@ const ibmPlexSans = IBM_Plex_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.shaclauenterpriseltd.co.ke"),
-  title: "Shaclau Enterprise Ltd",
-  description: "Land Surveying, GIS, and Structural Engineering across Kenya.",
+  title: {
+    default: "Shaclau Enterprise Ltd | Land Surveying, GIS & Structural Engineering in Kitale",
+    template: "%s | Shaclau Enterprise Ltd",
+  },
+  description:
+    "Licensed land surveying, GIS mapping, structural engineering and land advisory from Kitale, Trans-Nzoia — serving the North Rift, Western Kenya and nationwide.",
   openGraph: {
     title: "Shaclau Enterprise Ltd",
     description: "Precision land surveying, structural engineering, and geospatial intelligence across Kenya.",
@@ -89,7 +94,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${spaceGrotesk.variable} ${ibmPlexSans.variable} font-sans antialiased`}>
+      <body className={`${archivo.variable} ${ibmPlexSans.variable} font-sans antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

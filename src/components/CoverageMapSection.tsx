@@ -4,27 +4,51 @@ import dynamic from 'next/dynamic';
 
 const LocationMap = dynamic(() => import('@/components/LocationMap'), {
   ssr: false,
-  loading: () => <div className="h-96 w-full animate-pulse rounded-sm bg-[#1B2A38]/5" />,
+  loading: () => <div className="w-full h-[26rem] animate-pulse rounded-lg bg-line/60" />,
 });
 
 export default function CoverageMapSection() {
   return (
-    <section className="bg-[#F5F2EA] py-20">
-      <div className="mx-auto max-w-6xl px-6">
-        <p className="font-mono text-xs uppercase tracking-widest text-[#B08D57]">
-          Where We Operate
-        </p>
-        <h2 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-3xl font-semibold text-[#1B2A38] sm:text-4xl">
-          Our headquarters &amp; coverage
-        </h2>
-        <p className="mt-3 max-w-xl text-[#2B2B28]/80">
-          Based at Ambwere Plaza, Kitale serving Trans-Nzoia, the North
-          Rift, Western Kenya, and nationwide.
-        </p>
+    <section className="bg-mist py-20 lg:py-28">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <h2 className="font-display text-3xl font-extrabold text-ink sm:text-4xl">
+            Based in Kitale, working across Kenya
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-slate">
+            Our office is at Ambwere Plaza, Kitale. From here our field teams
+            cover Trans-Nzoia, the North Rift and Western Kenya, and travel
+            nationwide for larger projects. Tap a marker on the map to see
+            the work we&rsquo;ve done there.
+          </p>
 
-        <div className="mt-10">
-          <LocationMap />
+          <dl className="mt-8 space-y-5 border-t border-line pt-8">
+            <div>
+              <dt className="text-sm text-slate">Office</dt>
+              <dd className="mt-0.5 font-semibold text-ink">
+                Ambwere Plaza, Kitale, Trans-Nzoia County
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm text-slate">Phone</dt>
+              <dd className="mt-0.5">
+                <a href="tel:+254759388987" className="font-semibold text-blue hover:text-ink">
+                  +254 759 388 987
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm text-slate">Email</dt>
+              <dd className="mt-0.5">
+                <a href="mailto:shaclaultd@gmail.com" className="font-semibold text-blue hover:text-ink">
+                  shaclaultd@gmail.com
+                </a>
+              </dd>
+            </div>
+          </dl>
         </div>
+
+        <LocationMap showProjects />
       </div>
     </section>
   );
