@@ -15,7 +15,7 @@ export default function Hero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:py-24">
         <div>
           <p className="text-sm font-medium text-beacon">
-            Kitale, Trans-Nzoia — serving the North Rift, Western Kenya and beyond
+            Kitale, Trans-Nzoia... Serving the North Rift, Western Kenya and beyond
           </p>
 
           <h1 className="font-display mt-5 text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.6rem]">
@@ -62,7 +62,7 @@ export default function Hero() {
 
           <figcaption className="reticle-tag absolute -bottom-4 left-4 right-4 rounded-lg bg-white px-4 py-3 text-ink shadow-xl shadow-ink/30 sm:left-auto sm:right-6 sm:max-w-xs">
             <span className="block text-xs font-semibold text-blue">Topographical survey</span>
-            <span className="mt-0.5 block text-sm">Kimondo, Bomet — RTK GNSS, survey-grade accuracy</span>
+            <span className="mt-0.5 block text-sm">Kimondo, Bomet. RTK GNSS, survey-grade accuracy</span>
           </figcaption>
         </figure>
       </div>

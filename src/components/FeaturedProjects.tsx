@@ -20,8 +20,8 @@ const featured: Featured[] = [
     kind: 'Site set-out and structural engineering',
     summary:
       'Full RTK GNSS set-out of plots and building lines for the national Affordable Housing Programme, so construction could start without re-measurement.',
-    image: '/images/projects/affordable-housing/03.jpg',
-    imageAlt: 'Shaclau team at the Suam Affordable Housing Programme project signboard',
+    image: '/images/projects/affordable-housing/01.jpeg',
+    imageAlt: 'Aerial view of the Suam Affordable Housing Programme blocks under construction',
   },
   {
     id: 'cherangani-water',

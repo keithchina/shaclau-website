@@ -43,10 +43,11 @@ const projects: Project[] = [
     outcome:
       'Accurate plot and building layouts set out on-site under Contract No. MLPWHUD/SDHUD/AHP/580/2024-2025, allowing phased construction to proceed without costly re-measurement or boundary disputes.',
     images: [
-      '/images/projects/affordable-housing/01.jpg',
+      '/images/projects/affordable-housing/01.jpeg',
       '/images/projects/affordable-housing/02.jpg',
       '/images/projects/affordable-housing/03.jpg',
       '/images/projects/affordable-housing/04.jpg',
+      '/images/projects/affordable-housing/view.jpeg',
     ],
   },
   {
