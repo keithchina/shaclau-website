@@ -14,7 +14,7 @@ type Featured = {
 // Highlights from the Projects page — keep in step with src/app/projects/page.tsx
 const featured: Featured[] = [
   {
-    id: 'Maili Tatu-ahp',
+    id: 'maili-tatu-ahp',
     title: 'Maili Tatu Affordable Housing',
     location: 'Maili Tatu, Trans-Nzoia',
     kind: 'Site set-out and structural engineering',

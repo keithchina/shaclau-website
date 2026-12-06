@@ -21,10 +21,10 @@ type Site = {
 };
 
 const sites: Site[] = [
-  { id: 'suam-ahp', title: 'Suam Affordable Housing', place: 'Suam, Trans-Nzoia', position: [1.2158, 34.7342] },
+  { id: 'maili-tatu-ahp', title: 'Maili Tatu Affordable Housing', place: 'Maili Tatu, Trans-Nzoia', position: [1.2158, 34.7342] },
   { id: 'change-of-use', title: 'Change of Use, Suam Modern Market', place: 'Suam, Trans-Nzoia', position: [1.2135, 34.7385] },
   { id: 'cherangani-water', title: 'Cherangani Water Supply Layout', place: 'Cherangani, Trans-Nzoia', position: [1.1056, 35.1668] },
-  { id: 'topographical-bomet', title: 'Topographical Survey & Analysis', place: 'Kimondo, Bomet', position: [-0.7813, 35.3416] },
+  { id: 'topographical-bomet', title: 'Topographical Survey & Analysis', place: 'DCC office, Bomet', position: [-0.7813, 35.3416] },
   { id: 'setting-out-turkana', title: 'Setting Out', place: 'Turkana', position: [3.1191, 35.5973] },
   // Exact position (from Google Maps)
   { id: 'leveling-milele', title: 'Leveling', place: 'Milele International School, Trans-Nzoia', position: [0.9269367, 35.0979183] },

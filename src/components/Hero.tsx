@@ -48,7 +48,7 @@ export default function Hero() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl ring-1 ring-white/15">
             <Image
               src="/images/projects/topographical-bomet/01.jpg"
-              alt="RTK GNSS receiver on a tripod during a topographical survey in Kimondo, Bomet"
+              alt="RTK GNSS receiver on a tripod during a topographical survey at the DCC office, Bomet"
               fill
               preload
               sizes="(min-width: 1024px) 560px, 100vw"

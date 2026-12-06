@@ -30,7 +30,7 @@ type Project = {
 
 const projects: Project[] = [
   {
-    id: 'Maili Tatu-ahp',
+    id: 'maili-tatu-ahp',
     title: 'Maili Tatu Affordable Housing Programme (AHP)',
     location: 'Maili Tatu, Suam, Trans-Nzoia County',
     category: 'Surveying and Structural Engineering',
