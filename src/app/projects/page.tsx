@@ -97,11 +97,11 @@ const projects: Project[] = [
     client: 'Private Client',
     timeframe: '',
     challenge:
-      'Detailed ground data was needed for the site before any engineering design work could begin — the client had no reliable topographic record of the land.',
+      'Detailed ground data was needed for the site before any engineering design work could begin the client had no reliable topographic record of the land.',
     approach:
-      'Our survey team carried out an RTK topographic survey capturing ground levels, contours, and site features — including boreholes, tree cover, and existing structures — then processed the data into a full contour map and CAD basemap.',
+      'Our survey team carried out an RTK topographic survey capturing ground levels, contours, and site features including boreholes, tree cover, and existing structures — then processed the data into a full contour map and CAD basemap.',
     outcome:
-      'Delivered a titled topographic map (Kimondo/Kimondo/BLK14, Parcel 5) at 1:2,500 scale, giving the client’s design team a reliable ground-truth basis for further planning.',
+      'Delivered a titled topographic map at 1:2,500 scale, giving the client’s design team a reliable ground-truth basis for further planning.',
     images: [
       '/images/projects/topographical-bomet/01.jpg',
       '/images/projects/topographical-bomet/02.jpg',
@@ -137,7 +137,7 @@ const projects: Project[] = [
     client: 'Private Client',
     timeframe: '',
     challenge:
-      'Milele International School needed ground levels checked and analyzed across the site — particularly around new trenching and earthworks — before construction could proceed safely.',
+      'Milele International School needed ground levels checked and analyzed across the site particularly around new trenching and earthworks before construction could proceed safely.',
     approach:
       'Our team carried out a detailed leveling survey using RTK GNSS, verifying ground levels during active excavation and grading, and checking compaction as the site was rolled and prepared for construction.',
     outcome:

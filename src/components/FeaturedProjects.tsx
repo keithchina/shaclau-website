@@ -15,8 +15,8 @@ type Featured = {
 const featured: Featured[] = [
   {
     id: 'Maili Tatu-ahp',
-    title: 'Maili Tatu Post Affordable Housing',
-    location: 'Maili Tatu, Suam, Trans-Nzoia',
+    title: 'Maili Tatu Affordable Housing',
+    location: 'Maili Tatu, Trans-Nzoia',
     kind: 'Site set-out and structural engineering',
     summary:
       'Full RTK GNSS set-out of plots and building lines for the national Affordable Housing Programme, so construction could start without re-measurement.',
