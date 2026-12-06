@@ -14,14 +14,14 @@ type Featured = {
 // Highlights from the Projects page — keep in step with src/app/projects/page.tsx
 const featured: Featured[] = [
   {
-    id: 'suam-ahp',
-    title: 'Suam Border Post Affordable Housing',
+    id: 'Maili Tatu-ahp',
+    title: 'Maili Tatu Post Affordable Housing',
     location: 'Maili Tatu, Suam, Trans-Nzoia',
     kind: 'Site set-out and structural engineering',
     summary:
       'Full RTK GNSS set-out of plots and building lines for the national Affordable Housing Programme, so construction could start without re-measurement.',
     image: '/images/projects/affordable-housing/01.jpeg',
-    imageAlt: 'Aerial view of the Suam Affordable Housing Programme blocks under construction',
+    imageAlt: 'Aerial view of the Maili Tatu Affordable Housing Programme blocks under construction',
   },
   {
     id: 'cherangani-water',
@@ -40,7 +40,7 @@ const featured: Featured[] = [
     kind: 'Survey and GIS',
     summary:
       'An architectural design staked out on the ground with RTK GNSS, giving the builders exact reference points from day one.',
-    image: '/images/projects/setting-out/09.jpg',
+    image: '/images/projects/setting-out/02.jpg',
     imageAlt: 'Surveyors in hi-vis vests setting out a site in Turkana',
   },
 ];

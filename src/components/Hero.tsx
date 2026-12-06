@@ -62,7 +62,7 @@ export default function Hero() {
 
           <figcaption className="reticle-tag absolute -bottom-4 left-4 right-4 rounded-lg bg-white px-4 py-3 text-ink shadow-xl shadow-ink/30 sm:left-auto sm:right-6 sm:max-w-xs">
             <span className="block text-xs font-semibold text-blue">Topographical survey</span>
-            <span className="mt-0.5 block text-sm">Kimondo, Bomet. RTK GNSS, survey-grade accuracy</span>
+            <span className="mt-0.5 block text-sm">DCC office, Bomet. RTK GNSS, survey-grade accuracy</span>
           </figcaption>
         </figure>
       </div>

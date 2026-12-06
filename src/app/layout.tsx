@@ -73,7 +73,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Shaclau Enterprise Ltd — Precision Land Surveying, Structural Engineering & Geospatial Intelligence",
+        alt: "Shaclau Enterprise Ltd... Precision Land Surveying, Structural Engineering & Geospatial Intelligence",
       },
     ],
     locale: "en_KE",

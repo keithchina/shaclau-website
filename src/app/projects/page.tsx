@@ -30,16 +30,16 @@ type Project = {
 
 const projects: Project[] = [
   {
-    id: 'suam-ahp',
-    title: 'Suam Border Post Affordable Housing Programme (AHP)',
+    id: 'Maili Tatu-ahp',
+    title: 'Maili Tatu Affordable Housing Programme (AHP)',
     location: 'Maili Tatu, Suam, Trans-Nzoia County',
     category: 'Surveying and Structural Engineering',
-    client: 'National Government — Ministry of Lands, Public Works, Housing and Urban Development',
+    client: 'National Government, Ministry of Lands, Public Works, Housing and Urban Development',
     timeframe: 'Ongoing',
     challenge:
       'Under Kenya’s Affordable Housing Programme (Boma Yangu), the State Department for Housing and Urban Development needed the Suam Border Post site accurately set out on the ground before construction of new housing and related social and physical infrastructure could begin.',
     approach:
-      'Our survey team carried out full site set-out using RTK GNSS positioning — placing beacons at boundary corners and building lines, and verifying cut-slope levels with a total station and leveling staff — directly from the architect’s design, so the construction crew could break ground with a reliable reference grid.',
+      'Our survey team carried out full site set-out using RTK GNSS positioning placing beacons at boundary corners and building lines, and verifying cut-slope levels with a total station and leveling staff — directly from the architect’s design, so the construction crew could break ground with a reliable reference grid.',
     outcome:
       'Accurate plot and building layouts set out on-site under Contract No. MLPWHUD/SDHUD/AHP/580/2024-2025, allowing phased construction to proceed without costly re-measurement or boundary disputes.',
     images: [
@@ -47,7 +47,6 @@ const projects: Project[] = [
       '/images/projects/affordable-housing/02.jpg',
       '/images/projects/affordable-housing/03.jpg',
       '/images/projects/affordable-housing/04.jpg',
-      '/images/projects/affordable-housing/view.jpeg',
     ],
   },
   {
@@ -60,7 +59,7 @@ const projects: Project[] = [
     challenge:
       'The County Government needed a redesigned water supply layout connecting the Cherangani source to community storage tanks, replacing an outdated network with a properly surveyed and engineered route.',
     approach:
-      'We surveyed and mapped the full pipeline corridor from the river source through to storage — via the Police Station and Old Tank tie-in points through to Makutano Tank — verifying ground levels and gradients along the route, then produced complete CAD layout and pipe profile drawings ready for construction tender.',
+      'We surveyed and mapped the full pipeline corridor from the river source through to storage via the Police Station and Old Tank tie-in points through to Makutano Tank verifying ground levels and gradients along the route, then produced complete CAD layout and pipe profile drawings ready for construction tender.',
     outcome:
       'A fully surveyed and engineered 2.24 km pipeline route (source to tank), with construction-ready layout and profile drawings approved by the County Director for Water Services.',
     images: [
@@ -72,7 +71,7 @@ const projects: Project[] = [
   },
   {
     id: 'change-of-use',
-    title: 'Change of Use — Suam Modern Market',
+    title: 'Change of Use Suam Modern Market',
     location: 'Suam Modern Market, Trans-Nzoia County',
     category: 'Land Advisory',
     client: 'Private Client',
@@ -93,7 +92,7 @@ const projects: Project[] = [
   {
     id: 'topographical-bomet',
     title: 'Topographical Survey & Analysis',
-    location: 'Kimondo, Bomet',
+    location: 'DCC office, Bomet',
     category: 'Survey & GIS',
     client: 'Private Client',
     timeframe: '',
