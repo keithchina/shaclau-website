@@ -26,7 +26,7 @@ const services: Service[] = [
       'Spatial network analysis, terrain modelling and custom WebGIS mapping tools.',
     href: '/services#gis',
     linkLabel: 'GIS services',
-    image: '/images/projects/topographical-bomet/02.jpg',
+    image: '/images/projects/water-project/06.png',
     imageAlt: 'Surveyors reviewing field data on a GNSS controller',
   },
   {
