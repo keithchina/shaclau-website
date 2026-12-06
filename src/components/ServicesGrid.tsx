@@ -35,7 +35,7 @@ const services: Service[] = [
       'Structural integrity audits, reinforced concrete and steel design, and site supervision.',
     href: '/services#structural',
     linkLabel: 'Structural services',
-    image: '/images/projects/affordable-housing/03.jpg',
+    image: '/images/projects/affordable-housing/view.jpeg',
     imageAlt: 'Engineers supervising groundworks at the Suam affordable housing site',
   },
   {
