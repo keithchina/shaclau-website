@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import PageHeader from '@/components/PageHeader';
 import QuoteCTA from '@/components/QuoteCTA';
+import SubdivisionCalculator from '@/components/SubdivisionCalculator';
 
 export const metadata: Metadata = {
   title: 'Land Surveying, GIS & Structural Engineering Services',
@@ -119,6 +120,11 @@ export default function ServicesPage() {
               </a>
             </li>
           ))}
+          <li>
+            <a href="#subdivision-costs" className="font-semibold text-blue hover:text-ink">
+              Subdivision costs
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -161,6 +167,8 @@ export default function ServicesPage() {
           </div>
         </section>
       ))}
+
+      <SubdivisionCalculator />
 
       <QuoteCTA
         title="Not sure which service you need?"

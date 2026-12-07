@@ -64,6 +64,17 @@ const details = [
       </svg>
     ),
   },
+  {
+    label: 'Opening hours',
+    value: 'Mon–Fri: 7:00 AM – 7:00 PM\nSat: 8:30 AM – 3:00 PM\nSun: closed',
+    href: undefined,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.5} stroke="currentColor" className="h-5 w-5">
+        <circle cx="12" cy="12" r="9" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 7v5l3 2" />
+      </svg>
+    ),
+  },
 ];
 
 export default function ContactPage() {

@@ -27,6 +27,20 @@ const jsonLd = {
     latitude: 1.0149396439395928,
     longitude: 35.00065476779693,
   },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "07:00",
+      closes: "19:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "Saturday",
+      opens: "08:30",
+      closes: "15:00",
+    },
+  ],
   areaServed: [
     "Trans-Nzoia County",
     "North Rift",
@@ -93,7 +107,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: browser extensions add attributes to <html> before React loads
+    <html lang="en" suppressHydrationWarning>
       <body className={`${archivo.variable} ${ibmPlexSans.variable} font-sans antialiased`}>
         <script
           type="application/ld+json"

@@ -126,6 +126,11 @@ export default function Footer() {
             <p>
               <a href="mailto:shaclaultd@gmail.com" className="hover:text-white">shaclaultd@gmail.com</a>
             </p>
+            <p>
+              Mon–Fri: 7:00 AM – 7:00 PM
+              <br />
+              Sat: 8:30 AM – 3:00 PM · Sun: closed
+            </p>
           </address>
           <p className="mt-4 text-xs tabular-nums text-white/45">1.0149° N, 35.0007° E</p>
         </div>

@@ -37,6 +37,12 @@ export default function QuoteCTA({
           >
             Chat on WhatsApp
           </a>
+          <Link
+            href="/services#subdivision-costs"
+            className="basis-full text-sm font-semibold text-white underline decoration-beacon decoration-2 underline-offset-4 hover:text-beacon"
+          >
+            Subdividing land? Estimate the cost
+          </Link>
         </div>
       </div>
     </section>

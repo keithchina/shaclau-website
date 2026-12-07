@@ -45,6 +45,14 @@ export default function CoverageMapSection() {
                 </a>
               </dd>
             </div>
+            <div>
+              <dt className="text-sm text-slate">Opening hours</dt>
+              <dd className="mt-0.5 font-semibold text-ink">
+                Mon–Fri: 7:00 AM – 7:00 PM
+                <br />
+                Sat: 8:30 AM – 3:00 PM · Sun: closed
+              </dd>
+            </div>
           </dl>
         </div>
 
