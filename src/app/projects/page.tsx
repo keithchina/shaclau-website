@@ -137,11 +137,11 @@ const projects: Project[] = [
     client: 'Private Client',
     timeframe: '',
     challenge:
-      'Milele International School needed ground levels checked and analyzed across the site particularly around new trenching and earthworks before construction could proceed safely.',
+      'Milele International School needed ground levels checked and analyzed across the site to ensure proper grading, surface flatness, and drainage for their new football, basketball, and volleyball pitches before construction could proceed.',
     approach:
-      'Our team carried out a detailed leveling survey using RTK GNSS, verifying ground levels during active excavation and grading, and checking compaction as the site was rolled and prepared for construction.',
+      'Our team carried out a detailed leveling survey using RTK GNSS, verifying ground levels during active excavation and grading, and checking surface slopes and compaction as the pitches were rolled and prepared for construction.',
     outcome:
-      'Verified, accurate level data delivered throughout construction, giving the site team confidence in cut depths, grading, and compaction as work progressed.',
+      'Verified, accurate level data delivered throughout construction, giving the site team confidence in pitch grading, surface slopes, and compaction across the football, basketball, and volleyball courts as work progressed.',
     images: [
       '/images/projects/level-survey/01.jpg',
       '/images/projects/level-survey/02.jpg',
