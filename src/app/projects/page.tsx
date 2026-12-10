@@ -83,8 +83,10 @@ const projects: Project[] = [
     outcome:
       'Both checks confirmed the plot does not encroach on the road reserve. The client received a topographic map, a boundary beacon schedule, a road reserve analysis sheet and a survey report to support the change of use application.',
     images: [
+      '/images/projects/kapenguria/03.jpg',
       '/images/projects/kapenguria/01.jpg',
       '/images/projects/kapenguria/02.jpg',
+      '/images/projects/kapenguria/04.jpg',
     ],
   },
   {
