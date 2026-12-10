@@ -143,6 +143,23 @@ phone or WhatsApp.
 
 ## 4. Projects
 
+Recent work (December 2026):
+
+- **Topographical Survey, County Commissioner's Office**, Iten, Elgeyo Marakwet County.
+  For a building contractor. 456 points picked with Hi-Target RTK GNSS across a 1.05 ha
+  compound, a 1:500 topographic map with 0.5 m and 1.0 m contours, five concrete-monumented
+  benchmarks, and existing services flagged for design.
+- **Topographical Survey, DCC Office Blocks**, Kerio Valley, Elgeyo Marakwet County.
+  For a building contractor. 263 points, 1:500 topographic map, three benchmarks at the plot
+  corners. The survey showed a 6.4 m fall (9 to 10% gradient) across the plot, so we advised
+  cut-and-fill or stepped foundations and draining water away from the existing blocks.
+- **Topographical Survey & Road Reserve Check**, Keringet, Kapenguria, West Pokot County.
+  For a private landowner applying for a change of use. 485 points, seven boundary beacons,
+  and a two-way check (against the Registry Index Map and the KeNHA reserve marks) confirming
+  the 1.13 ha plot does not encroach on the road reserve.
+
+Earlier projects:
+
 1. **Maili Tatu Affordable Housing Programme (AHP)**, Maili Tatu, Suam, Trans-Nzoia.
    Client: National Government (Ministry of Lands, Public Works, Housing and Urban
    Development). Ongoing. Full RTK GNSS set-out of boundary corners and building lines,
@@ -211,10 +228,14 @@ location, the LR number if you have it, the plot size and your timeline.
 new portion as an indicative estimate. Request a quote for an exact figure.
 
 **Do you work outside Trans-Nzoia?** Yes. We cover the North Rift and Western Kenya and
-travel nationwide for larger projects (we've worked in Bomet and Turkana).
+travel nationwide for larger projects (we've worked in Bomet, Turkana, Elgeyo Marakwet and West Pokot).
 
 **Can you help with title deeds, change of use or Land Control Board consent?** Yes, as
 part of our land administration and advisory services.
+
+**Do you do topographical surveys for contractors?** Yes. A typical job takes one day on site: RTK GNSS survey, terrain model and contours, concrete benchmarks for construction control, and a 1:500 topographic map in DWG and PDF with a survey report.
+
+**Can you check whether a plot encroaches on a road reserve?** Yes. We survey the boundary and the road reserve marks, compare them with the Registry Index Map, and report the offsets.
 
 **Do you do structural audits of existing buildings?** Yes. See Structural engineering.
 

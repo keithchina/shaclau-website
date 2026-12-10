@@ -26,6 +26,11 @@ const sites: Site[] = [
   { id: 'cherangani-water', title: 'Cherangani Water Supply Layout', place: 'Cherangani, Trans-Nzoia', position: [1.1056, 35.1668] },
   { id: 'topographical-bomet', title: 'Topographical Survey & Analysis', place: 'DCC office, Bomet', position: [-0.7813, 35.3416] },
   { id: 'setting-out-turkana', title: 'Setting Out', place: 'Turkana', position: [3.1191, 35.5973] },
+  // Site centres from the survey reports (WGS84)
+  { id: 'iten-cc-office', title: "County Commissioner's Office topo survey", place: 'Iten, Elgeyo Marakwet', position: [0.671667, 35.509167] },
+  { id: 'kerio-valley-dcc', title: 'DCC Office Blocks topo survey', place: 'Kerio Valley, Elgeyo Marakwet', position: [1.10425, 35.637917] },
+  // Private client: shown at the town, not the exact plot
+  { id: 'kapenguria-road-reserve', title: 'Topo survey & road reserve check', place: 'Kapenguria, West Pokot', position: [1.24, 35.11] },
   // Exact position (from Google Maps)
   { id: 'leveling-milele', title: 'Leveling', place: 'Milele International School, Trans-Nzoia', position: [0.9269367, 35.0979183] },
 ];

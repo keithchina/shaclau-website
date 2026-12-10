@@ -34,14 +34,14 @@ const featured: Featured[] = [
     imageAlt: 'Project team at the Cherangani water source with the existing pipeline',
   },
   {
-    id: 'setting-out-turkana',
-    title: 'Architectural Setting Out',
-    location: 'Turkana',
-    kind: 'Survey and GIS',
+    id: 'kerio-valley-dcc',
+    title: 'DCC Office Blocks, Kerio Valley',
+    location: 'Kerio Valley, Elgeyo Marakwet',
+    kind: 'Topographical survey',
     summary:
-      'An architectural design staked out on the ground with RTK GNSS, giving the builders exact reference points from day one.',
-    image: '/images/projects/setting-out/02.jpg',
-    imageAlt: 'Surveyors in hi-vis vests setting out a site in Turkana',
+      'A 1:500 topographic survey with concrete benchmarks, flagging a 6.4 m fall across the plot so the design could plan for it from the start.',
+    image: '/images/projects/kerio-valley/01.jpg',
+    imageAlt: 'Hi-Target RTK GNSS base station set up on the Kerio Valley site',
   },
 ];
 

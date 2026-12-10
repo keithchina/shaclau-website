@@ -30,6 +30,64 @@ type Project = {
 
 const projects: Project[] = [
   {
+    id: 'iten-cc-office',
+    title: "Topographical Survey, County Commissioner's Office",
+    location: 'Iten, Elgeyo Marakwet County',
+    category: 'Survey & GIS',
+    client: 'Building contractor',
+    timeframe: 'Done',
+    challenge:
+      'A building contractor needed the existing ground levels, buildings and services across the county and government offices compound in Iten captured accurately before planning and designing the proposed works.',
+    approach:
+      'We set up an RTK GNSS base on the established survey control and picked 456 points in one day: buildings, fences, roads, drains, the overhead power line, the water pipeline and a grid of ground levels. The data was processed in AutoCAD Civil 3D into a terrain model with 0.5 m and 1.0 m contours, and five temporary benchmarks were monumented in concrete for construction control.',
+    outcome:
+      'A 1:500 topographic map of the 1.05 ha compound in DWG and PDF, with a coordinate listing, benchmark schedule and survey report, and the existing services flagged for the design team.',
+    images: [
+      '/images/projects/iten-cc-office/01.jpg',
+      '/images/projects/iten-cc-office/02.jpg',
+      '/images/projects/iten-cc-office/03.jpg',
+      '/images/projects/iten-cc-office/04.jpg',
+    ],
+  },
+  {
+    id: 'kerio-valley-dcc',
+    title: 'Topographical Survey, DCC Office Blocks',
+    location: 'Kerio Valley, Elgeyo Marakwet County',
+    category: 'Survey & GIS',
+    client: 'Building contractor',
+    timeframe: 'Done',
+    challenge:
+      'A contractor preparing to build on a plot within the DCC offices compound in Kerio Valley needed the ground levels, existing structures and benchmarks established before design and construction.',
+    approach:
+      'Working from the established survey control with Hi-Target RTK GNSS, our team picked 263 points across the plot and its surroundings, generated a terrain model and contours in AutoCAD Civil 3D, and monumented three temporary benchmarks at the plot corners.',
+    outcome:
+      'A 1:500 topographic map and survey report showing a fall of about 6.4 m across the plot (a 9 to 10% gradient), with advice on cut-and-fill or stepped foundations and on draining surface water away from the existing office blocks.',
+    images: [
+      '/images/projects/kerio-valley/01.jpg',
+      '/images/projects/kerio-valley/02.jpg',
+      '/images/projects/kerio-valley/03.jpg',
+      '/images/projects/kerio-valley/04.jpg',
+    ],
+  },
+  {
+    id: 'kapenguria-road-reserve',
+    title: 'Topographical Survey & Road Reserve Check',
+    location: 'Keringet, Kapenguria, West Pokot County',
+    category: 'Survey & GIS',
+    client: 'Private Client',
+    timeframe: 'Done',
+    challenge:
+      'A landowner applying for a change of use needed a topographical survey of a 1.13 ha plot, and confirmation that the plot did not encroach on the adjoining KeNHA road reserve.',
+    approach:
+      'We picked 485 points with RTK GNSS, including all seven boundary beacons, the road edges and the KeNHA road reserve marks. The surveyed boundary was then checked two independent ways: against the georeferenced Registry Index Map and against the reserve line set out from the KeNHA marks. Two temporary benchmarks were monumented in concrete.',
+    outcome:
+      'Both checks confirmed the plot does not encroach on the road reserve. The client received a topographic map, a boundary beacon schedule, a road reserve analysis sheet and a survey report to support the change of use application.',
+    images: [
+      '/images/projects/kapenguria/01.jpg',
+      '/images/projects/kapenguria/02.jpg',
+    ],
+  },
+  {
     id: 'maili-tatu-ahp',
     title: 'Maili Tatu Affordable Housing Programme (AHP)',
     location: 'Maili Tatu, Suam, Trans-Nzoia County',
