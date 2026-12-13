@@ -11,7 +11,7 @@ const metrics: Metric[] = [
   { value: '1,200+', label: 'Hectares surveyed' },
   { value: '85+', label: 'Structural audits completed' },
   { value: '340 km', label: 'Pipeline routes aligned' },
-  { value: '6', label: 'Counties served' },
+  { value: '8', label: 'Counties served' },
 ];
 
 /** Split "1,200+" into { prefix: '', number: 1200, suffix: '+' } */
