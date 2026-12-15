@@ -11,7 +11,7 @@ const team: TeamMember[] = [
   { name: 'Clause Jesijeri', title: 'Head of GIS & Spatial Intelligence', image: '/images/team/clause.jpeg' },
   { name: 'Daniel Wabwire', title: 'Head of Town Planning & Advisory', image: '/images/team/daniel.jpeg' },
   { name: 'Collins Simiyu', title: 'Head of Structural Engineering' },
-  { name: 'Vellah Shazima', title: 'Project Manager', image: '/images/team/Vellah.jpeg' },
+  { name: 'Vellah Shazima', title: 'Project Manager', image: '/images/team/Atieno.jpeg' },
   { name: 'Brian Lihanda', title: 'Surveyor', image: '/images/team/brian.jpeg' },
   //{ name: 'David Emuria', title: 'Surveyor', image: '/images/team/david.jpeg' },
   { name: 'Derrick Adika', title: 'Surveyor', image: '/images/team/derro.jpeg' },
