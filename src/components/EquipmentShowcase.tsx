@@ -10,10 +10,10 @@ const hardware: EquipmentItem[] = [
 ];
 
 const software: EquipmentItem[] = [
-  { name: 'ArcGIS Pro', detail: 'Spatial analysis and cartography' },
+  { name: 'GRASS GIS', detail: 'Spatial analysis and cartography' },
   { name: 'QGIS', detail: 'Open-source GIS processing' },
-  { name: 'Autodesk Civil 3D', detail: 'Terrain and infrastructure modelling' },
-  { name: 'AutoCAD', detail: 'Structural and site drafting' },
+  { name: 'SAGA GIS', detail: 'Terrain and infrastructure modelling' },
+  { name: 'CAD Softwares', detail: 'Structural and site drafting' },
 ];
 
 function EquipmentList({ title, items }: { title: string; items: EquipmentItem[] }) {
