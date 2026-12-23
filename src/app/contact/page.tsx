@@ -1,18 +1,7 @@
-'use client';
-
-import dynamic from 'next/dynamic';
 import ContactForm from '@/components/ContactForm';
+import ContactMap from '@/components/ContactMap';
+import OfficeVideo from '@/components/OfficeVideo';
 import PageHeader from '@/components/PageHeader';
-
-// Leaflet needs the browser window, so the map loads on the client only
-const ContactMap = dynamic(() => import('@/components/LocationMap'), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-[26rem] w-full animate-pulse items-center justify-center rounded-lg bg-line/60 text-sm text-slate">
-      Loading map…
-    </div>
-  ),
-});
 
 const whatsappHref = `https://wa.me/254719406262?text=${encodeURIComponent(
   "Hi Shaclau Enterprise Ltd, I'd like to enquire about a project."
@@ -158,6 +147,8 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <OfficeVideo />
     </main>
   );
 }

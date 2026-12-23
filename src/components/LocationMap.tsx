@@ -228,7 +228,7 @@ export default function LocationMap({ showProjects = false }: LocationMapProps) 
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative h-[26rem] w-full overflow-hidden rounded-lg border border-line">
+      <div className="relative isolate h-[26rem] w-full overflow-hidden rounded-lg border border-line">
         <MapContainer
           {...(showProjects
             ? { bounds, boundsOptions: { padding: [40, 40] as [number, number] } }
