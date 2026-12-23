@@ -30,21 +30,21 @@ const generalSubdivision: RateItem[] = [
   { name: 'Official search', detail: 'Confirms ownership and any restrictions at the land registry', rate: 2000, charged: 'once' },
   { name: 'Survey fees', detail: 'Field survey of the new portions', rate: 5000, charged: 'portion' },
   { name: 'Subdivision scheme plan', detail: 'The proposed layout of the new portions', rate: 3500, charged: 'portion' },
-  { name: 'Mutation form', detail: 'Records how the parcel is divided', rate: 5000, charged: 'once' },
-  { name: 'Land Control Board consent', detail: 'Consent to subdivide', rate: 15000, charged: 'once' },
+  { name: 'Land Control Board consent', detail: 'Consent to subdivide', rate: 10000, charged: 'once' },
   { name: 'Map amendment', detail: 'Adding the new portions to the registry map', rate: 5200, charged: 'portion' },
   { name: 'Physical planning approval', detail: 'County planning approval of the scheme', rate: 4500, charged: 'portion' },
   { name: 'Registration of new numbers', detail: 'New parcel numbers for the portions', rate: 2000, charged: 'portion' },
-  { name: 'New titles', detail: 'For portions that stay with the current owner', rate: 3500, charged: 'kept' },
-  { name: 'Conveyancing fees', detail: 'Legal paperwork for the subdivision', rate: 3000, charged: 'portion' },
+  { name: 'New titles', detail: 'For portions that stay with the current owner', rate: 2500, charged: 'kept' },
+  { name: 'Conveyancing fees', detail: 'Legal paperwork for the subdivision', rate: 5000, charged: 'portion' },
 ];
 
 const generalTransfer: RateItem[] = [
   { name: 'Official search', detail: 'A search for each portion being transferred', rate: 2000, charged: 'transferred' },
-  { name: 'Land Control Board consent', detail: 'Consent to transfer', rate: 3300, charged: 'transferred' },
+  { name: 'Land Control Board consent', detail: 'Consent to transfer', rate: 10000, charged: 'transferred' },
   { name: 'Transfer forms (LRA 33)', detail: 'Preparing the transfer documents', rate: 3000, charged: 'transferred' },
+  { name: 'Spousal consent', detail: 'Consent of the owner’s spouse to each transfer', rate: 2000, charged: 'transferred' },
   { name: 'Title deeds', detail: 'Titles in the new owners’ names', rate: 3500, charged: 'transferred' },
-  { name: 'Conveyancing fees', detail: 'Legal paperwork for the transfers', rate: 3000, charged: 'transferred' },
+  { name: 'Conveyancing fees', detail: 'Legal paperwork for the transfers', rate: 10000, charged: 'transferred' },
 ];
 
 export const MIN_PORTIONS = 2;

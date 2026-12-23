@@ -251,7 +251,7 @@ export default function PlotPlanner({ portions, onPortions, quoteType, transferr
         </a>
       </div>
       <p className="mt-3 text-sm leading-relaxed text-white/80">
-        A sketch, not a survey. Access roads, location, terrain and government fees will change the final layout and price.
+        A sketch, not a survey. The final layout and price may vary with distance, land size, terrain, access roads and government fees.
       </p>
     </div>
   );

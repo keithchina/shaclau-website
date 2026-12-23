@@ -22,11 +22,11 @@ const types: Record<
   },
   general: {
     label: 'General',
-    about: 'Subdivision by mutation form and map amendment, with transfer to new owners if you need it.',
+    about: 'Subdivision by survey and map amendment, with transfer to new owners if you need it.',
     sample: {
-      images: ['/images/quotation/sample-general-1.jpg', '/images/quotation/sample-general-2.jpg'],
-      title: 'Sample general quotation: 16 portions and transfer (client details hidden)',
-      text: 'A 16-portion subdivision and transfer, with the client’s details hidden.',
+      images: ['/images/quotation/sample-general.jpg'],
+      title: 'Sample general quotation: 3 portions and transfer (client details hidden)',
+      text: 'A 3-portion subdivision and transfer, with the client’s details hidden.',
     },
   },
 };
@@ -127,14 +127,14 @@ export default function SubdivisionCalculator() {
               What’s in the {type} price
             </h3>
             <p className="mt-4 leading-relaxed text-slate">
-              These are guide rates for {portions} portions. Your final quote depends on the location, land size and
-              terrain, and on government fees at the time.
+              These are guide rates for {portions} portions. The final price may vary with the distance to the site,
+              the size and terrain of the land, and government fees at the time.
             </p>
             {type === 'general' && (
               <p className="mt-4 leading-relaxed text-slate">
                 Fees exclude VAT.
                 {quote.transferred > 0 &&
-                  ' Stamp duty is paid separately to the Government, at 2% of the market value of each portion transferred. Spousal consent, where required, is provided by the client.'}
+                  ' Stamp duty is paid separately to the Government on the market value of each portion transferred: 4% in municipalities and gazetted towns, 2% for rural land.'}
               </p>
             )}
           </div>
