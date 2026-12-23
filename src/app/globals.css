@@ -178,3 +178,102 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Survey sheet (plot planner) ---------- */
+.plan text {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  fill: #fff;
+  font-stretch: 78%;
+  font-variant-numeric: tabular-nums;
+}
+.plan-label text {
+  font-size: 17px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.plan-bearing {
+  font-weight: 400;
+}
+.plan-number text {
+  font-size: 20px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.plan-static,
+.plan-static text {
+  font-size: 15px;
+}
+.plan-boundary {
+  stroke-width: 3.5;
+}
+.plan-cuts {
+  stroke-width: 1.4;
+}
+.beacon {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.beacon.is-active {
+  cursor: grabbing;
+}
+.beacon-ring {
+  transition: r 0.15s;
+}
+.beacon:hover .beacon-ring,
+.beacon.is-active .beacon-ring {
+  r: 23px;
+}
+.beacon:focus-visible .beacon-ring {
+  r: 23px;
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+@media (max-width: 640px) {
+  .plan-label text {
+    font-size: 26px;
+  }
+  .plan-bearing {
+    display: none;
+  }
+  .plan-number text {
+    font-size: 27px;
+  }
+  .plan-static,
+  .plan-static text {
+    font-size: 24px;
+  }
+  .plan-boundary {
+    stroke-width: 5;
+  }
+  .plan-cuts {
+    stroke-width: 2.4;
+  }
+}
+
+/* Once, on arrival: the boundary is run from beacon to beacon, then the portions are cut */
+@media (prefers-reduced-motion: no-preference) {
+  .plan-boundary {
+    stroke-dasharray: 100;
+    animation: run-line 1.1s cubic-bezier(0.5, 0, 0.2, 1) 0.15s both;
+  }
+  .plan-cuts,
+  .plan-number,
+  .plan-label {
+    animation: appear 0.5s ease-out 1.1s both;
+  }
+}
+@keyframes run-line {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

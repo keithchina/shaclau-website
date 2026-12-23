@@ -1,11 +1,39 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // The plot planner on the Services page passes the sketched plot in the link
+  useEffect(() => {
+    const form = formRef.current;
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get('quote');
+    const portions = Number(params.get('portions'));
+    const transfer = Number(params.get('transfer'));
+    const area = params.get('area') ?? '';
+    const valid =
+      (type === 'general' || type === 'cadastral') &&
+      Number.isInteger(portions) &&
+      portions >= 2 &&
+      portions <= 50 &&
+      Number.isInteger(transfer) &&
+      transfer >= 0 &&
+      transfer < portions &&
+      /^[\d.]{1,8} acres$/.test(area);
+    if (!form || !valid) return;
+    (form.elements.namedItem('service') as HTMLSelectElement).value = 'Subdivision or title processing';
+    const message = form.elements.namedItem('message') as HTMLTextAreaElement;
+    if (!message.value) {
+      message.value = `Please send me a ${type} quotation to subdivide about ${area} into ${portions} portions${
+        transfer ? `, with ${transfer} transferred to new owners` : ''
+      }.\nLR number: `;
+    }
+  }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -33,7 +61,7 @@ export default function ContactForm() {
 
   return (
     <div>
-      <form onSubmit={handleSubmit} className="space-y-5">
+      <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
         <input
           type="hidden"
           name="access_key"
