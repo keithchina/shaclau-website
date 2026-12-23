@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import Navbar from "@/components/Navbar";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import "./globals.css";
@@ -57,15 +57,20 @@ const jsonLd = {
     "Land surveying, GIS and spatial analytics, structural engineering, and land advisory services across Kenya.",
 };
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
+// Both fonts are stored in src/fonts, so a build never has to download them from Google.
+const archivo = localFont({
+  src: "../fonts/archivo-latin.woff2",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
   variable: "--font-archivo",
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const ibmPlexSans = localFont({
+  src: [
+    { path: "../fonts/ibm-plex-sans-latin-400-normal.woff2", weight: "400" },
+    { path: "../fonts/ibm-plex-sans-latin-500-normal.woff2", weight: "500" },
+    { path: "../fonts/ibm-plex-sans-latin-600-normal.woff2", weight: "600" },
+  ],
   variable: "--font-ibm-plex-sans",
 });
 

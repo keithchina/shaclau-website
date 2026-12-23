@@ -35,7 +35,7 @@ re-measured between stages. Our work follows national land regulations, physical
 frameworks, title processing requirements and structural safety codes.
 
 **Track record:** 1,200+ hectares surveyed · 85+ structural audits completed ·
-340 km of pipeline routes aligned · 6 counties served.
+340 km of pipeline routes aligned · 8 counties served.
 
 ---
 
@@ -105,34 +105,87 @@ Includes:
 
 ---
 
-## 3. Subdivision: what's involved and what it costs
+## 3. Subdivision: the two quotations and what they cost
 
-We handle the whole subdivision process. The website has a calculator at
-shaclauenterpriseltd.co.ke/services#subdivision-costs.
+We handle the whole subdivision process and give two kinds of quotation:
 
-**Indicative rates (KES):**
+- **Cadastral quotation:** a full cadastral survey, with a cadastral file processed at Survey of Kenya.
+- **General quotation:** subdivision by mutation form and map amendment, with transfer of the
+  portions to new owners if the client needs it.
+
+If a visitor asks what a subdivision costs and hasn't said which kind, give both prices and
+explain the difference. If they aren't sure which one their land needs, tell them to contact the
+office for advice. Don't decide for them.
+
+The website has a planner for both at shaclauenterpriseltd.co.ke/services#subdivision-costs.
+Visitors can sketch the plot, choose the number of portions and see the price.
+
+### Cadastral quotation, indicative rates (KES)
 
 | Item | Rate | Charged |
 |---|---|---|
-| Official search (confirms ownership and restrictions at the land registry) | 2,000 | once |
-| Subdivision scheme plan (layout of the new portions) | 10,000 | per portion |
-| Physical planning approval (county approval of the scheme) | 15,000 | per portion |
-| Ground truthing and survey (field survey, placing beacons) | 50,000 | per portion |
-| Processing at Survey of Kenya (submission and checking at the Director of Surveys) | 60,000 | per portion |
+| Official search | 2,000 | once |
+| Subdivision scheme plan | 10,000 | per portion |
+| Physical planning approval | 15,000 | per portion |
+| Ground truthing and survey | 50,000 | per portion |
+| Processing at Survey of Kenya | 60,000 | per portion |
 | Form 4 printing | 6,000 | per portion |
 | Cadastral file preparation | 30,000 | per portion |
 | Land Control Board approval | 5,000 | per portion |
 | County and national government approval | 15,000 | per portion |
-| Miscellaneous expenses (transport, printing, incidentals) | 10,000 | per portion |
+| Miscellaneous expenses | 10,000 | per portion |
 
-**Formula:** estimated total = KES 2,000 + (KES 201,000 × number of portions).
+**Formula:** KES 2,000 + (KES 201,000 × number of portions).
 
-Examples:
-- 2 portions: KES 404,000
-- 3 portions: KES 605,000
-- 4 portions: KES 806,000
-- 5 portions: KES 1,007,000
-- 10 portions: KES 2,012,000
+### General quotation, indicative rates (KES)
+
+Stage A, subdivision:
+
+| Item | Rate | Charged |
+|---|---|---|
+| Official search | 2,000 | once |
+| Survey fees | 5,000 | per portion |
+| Subdivision scheme plan | 3,500 | per portion |
+| Mutation form | 5,000 | once |
+| Land Control Board consent (subdivision) | 15,000 | once |
+| Map amendment | 5,200 | per portion |
+| Physical planning approval | 4,500 | per portion |
+| Registration of new numbers | 2,000 | per portion |
+| New titles | 3,500 | per portion the owner keeps |
+| Conveyancing fees | 3,000 | per portion |
+
+Stage B, transfer to new owners (optional):
+
+| Item | Rate | Charged |
+|---|---|---|
+| Official search | 2,000 | per portion transferred |
+| Land Control Board consent (transfer) | 3,300 | per portion transferred |
+| Transfer forms (LRA 33) | 3,000 | per portion transferred |
+| Title deeds | 3,500 | per portion transferred |
+| Conveyancing fees | 3,000 | per portion transferred |
+
+The transfer price assumes the owner keeps one portion and transfers the rest.
+
+**Formula with transfer:** KES 10,700 + (KES 38,000 × number of portions).
+**Formula without transfer:** KES 22,000 + (KES 26,700 × number of portions).
+
+What the general quotation doesn't include:
+
+- **VAT.** The fees exclude VAT.
+- **Stamp duty.** It is paid separately to the Government at 2% of the current market value of each
+  portion transferred, as assessed by the Government Valuer.
+- **Spousal consent.** Where required, the client provides it.
+
+### Example totals (KES)
+
+| Portions | Cadastral | General, without transfer | General, with transfer |
+|---|---|---|---|
+| 2 | 404,000 | 75,400 | 86,700 |
+| 3 | 605,000 | 102,100 | 124,700 |
+| 4 | 806,000 | 128,800 | 162,700 |
+| 5 | 1,007,000 | 155,500 | 200,700 |
+| 10 | 2,012,000 | 289,000 | 390,700 |
+| 16 | 3,218,000 | 449,200 | 618,700 |
 
 **Always say these figures are indicative.** The final quote depends on the location,
 land size, terrain and government fees at the time. For an exact figure, the visitor
@@ -186,7 +239,7 @@ Earlier projects:
 
 - **In the field:** RTK GNSS receivers (Hi-Target, Foif, Stonex), total stations,
   UAV survey drones for aerial mapping and photogrammetry.
-- **In the office:** ArcGIS Pro, QGIS, Autodesk Civil 3D, AutoCAD.
+- **In the office:** GRASS GIS, QGIS, SAGA GIS and CAD software.
 
 ---
 
@@ -224,8 +277,14 @@ Town Planning & Land Advisory.
 the site location), call +254 759 388 987, or WhatsApp +254 719 406 262. Share the
 location, the LR number if you have it, the plot size and your timeline.
 
-**How much does a subdivision cost?** See section 3. It's KES 2,000 plus KES 201,000 per
-new portion as an indicative estimate. Request a quote for an exact figure.
+**How much does a subdivision cost?** It depends on the kind of quotation. As a guide, 5 portions cost about
+KES 1,007,000 on a cadastral quotation, or about KES 200,700 on a general quotation with transfer to new
+owners (KES 155,500 without transfer). See section 3. Request a quote for an exact figure.
+
+**What is the difference between a cadastral and a general quotation?** A cadastral quotation covers a full
+cadastral survey with a cadastral file processed at Survey of Kenya. A general quotation covers subdivision by
+mutation form and map amendment, and can include transfer to new owners. If you aren't sure which one your
+land needs, call or WhatsApp us and we'll advise.
 
 **Do you work outside Trans-Nzoia?** Yes. We cover the North Rift and Western Kenya and
 travel nationwide for larger projects (we've worked in Bomet, Turkana, Elgeyo Marakwet and West Pokot).
